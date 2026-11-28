@@ -24,8 +24,8 @@ function snf_get_theme_menu_blueprints() {
 		: snf_get_page_url( 'apply' );
 	$primary   = array(
 		array(
-			'title' => __( 'Help', 'super-ninety-four' ),
-			'url'   => $home . '#help',
+			'title' => __( 'Society', 'super-ninety-four' ),
+			'url'   => $home . '#society',
 		),
 		array(
 			'title' => __( 'Fit', 'super-ninety-four' ),

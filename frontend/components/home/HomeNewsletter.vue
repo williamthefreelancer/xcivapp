@@ -7,13 +7,13 @@ withDefaults(
     benefits?: string[]
   }>(),
   {
-    title: 'The Zircoria Cryon Newsletter',
-    lede: 'Films, live rooms, and circuit drops — subscribe and SureContact delivers the details.',
+    title: 'The Zircoria Cryon Waiting List',
+    lede: 'Circuit drops only.',
     youtubeUrl: 'https://www.youtube.com/@williamslist',
     benefits: () => [
-      'Upcoming event updates and private invitations',
-      'Every new YouTube video, as soon as it lands',
-      'Live video and audio details delivered through SureContact',
+      'Private invitations',
+      'New films as they land',
+      'Live links via SureContact',
     ],
   },
 )

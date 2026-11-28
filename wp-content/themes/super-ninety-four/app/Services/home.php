@@ -44,19 +44,20 @@ function snf_home_resolve_href( $url ) {
 function snf_get_home_hero() {
 	$brand = __( 'SUPER NINETY FOUR', 'super-ninety-four' );
 	$hero  = array(
-		'brand'     => $brand,
-		'showBrand' => false,
-		'title'      => __( 'If you already run rooms, routes, or estates', 'super-ninety-four' ),
-		'titleLead'  => __( 'If you already run', 'super-ninety-four' ),
-		'titleFocus' => __( 'rooms, routes, or estates', 'super-ninety-four' ),
-		'lede'       => __( 'You’re already running the desk — apply for consideration, or see how we help your rooms, routes, and estates first.', 'super-ninety-four' ),
-		'cta'       => array(
+		'brand'      => $brand,
+		'showBrand'  => true,
+		'title'      => __( 'For highly probable, often affluent principals', 'super-ninety-four' ),
+		'titleLead'  => __( 'For highly probable,', 'super-ninety-four' ),
+		'titleFocus' => __( 'often affluent principals', 'super-ninety-four' ),
+		'lede'       => __( 'Inside the company circuit only.', 'super-ninety-four' ),
+		'image'      => get_template_directory_uri() . '/assets/images/events/city-club-private-party.webp',
+		'cta'        => array(
 			'label' => __( 'Apply', 'super-ninety-four' ),
 			'url'   => '/apply',
 		),
-		'secondary' => array(
-			'label' => __( 'See how we help', 'super-ninety-four' ),
-			'url'   => '#help',
+		'secondary'  => array(
+			'label' => __( 'Confirm fit', 'super-ninety-four' ),
+			'url'   => '#fit',
 		),
 	);
 
@@ -80,7 +81,7 @@ function snf_home_icon_svg( $name ) {
 }
 
 /**
- * Service help cards for the one-pager (image overlay + CTA).
+ * Service help cards (legacy — not rendered on the tribe one-pager).
  *
  * @return array<int, array<string, mixed>>
  */
@@ -126,6 +127,46 @@ function snf_get_home_help_cards() {
 	 * @param array<int, array<string, mixed>> $cards Help cards.
 	 */
 	return apply_filters( 'snf_home_help_cards', $cards );
+}
+
+/**
+ * Circuit unlock cards for the tribe one-pager.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function snf_get_home_circuit_cards() {
+	$img_base = get_template_directory_uri() . '/assets/images/events/';
+
+	$cards = array(
+		array(
+			'title' => __( 'Theme parties', 'super-ninety-four' ),
+			'body'  => __( 'Host with rooms that already match.', 'super-ninety-four' ),
+			'url'   => '#pricing',
+			'image' => $img_base . 'city-club-private-party.webp',
+			'cta'   => __( 'See membership', 'super-ninety-four' ),
+		),
+		array(
+			'title' => __( 'Road trips', 'super-ninety-four' ),
+			'body'  => __( 'City to city. Coach, not chaos.', 'super-ninety-four' ),
+			'url'   => '#pricing',
+			'image' => $img_base . 'eight-hundred-journeys-event.webp',
+			'cta'   => __( 'See membership', 'super-ninety-four' ),
+		),
+		array(
+			'title' => __( 'Exhibit & vendor', 'super-ninety-four' ),
+			'body'  => __( 'Sell to interest you already know.', 'super-ninety-four' ),
+			'url'   => '#pricing',
+			'image' => $img_base . 'township-adventures-event.webp',
+			'cta'   => __( 'See membership', 'super-ninety-four' ),
+		),
+	);
+
+	/**
+	 * Filter one-pager circuit cards.
+	 *
+	 * @param array<int, array<string, mixed>> $cards Circuit cards.
+	 */
+	return apply_filters( 'snf_home_circuit_cards', $cards );
 }
 
 /**
@@ -221,28 +262,30 @@ function snf_get_home_gathering_cards() {
  */
 function snf_get_home_content() {
 	$content = array(
-		/* One-pager: How can SUPER NINETY FOUR help you */
-		'help'     => array(
-			'title' => __( 'How can SUPER NINETY FOUR help you', 'super-ninety-four' ),
-			'lede'  => __( 'You don’t need membership to open the desk. You need the right stop.', 'super-ninety-four' ),
-			'cards' => snf_get_home_help_cards(),
+		'society' => array(
+			'title'  => __( 'Society as a Service', 'super-ninety-four' ),
+			'lede'   => __( 'Private tribe for firms that already host.', 'super-ninety-four' ),
+			'points' => array(
+				__( 'Sovereignty over spectacle.', 'super-ninety-four' ),
+				__( 'Theme parties with matched rooms.', 'super-ninety-four' ),
+				__( 'Road trips and vendor access you already know.', 'super-ninety-four' ),
+			),
 		),
-		/* Who is / is not for */
 		'audience' => array(
 			'for'     => array(
 				'title' => __( 'Who this is for', 'super-ninety-four' ),
 				'cards' => array(
 					array(
-						'title' => __( 'Operators', 'super-ninety-four' ),
-						'body'  => __( 'Already run rooms, routes, or estates.', 'super-ninety-four' ),
+						'title' => __( 'Club & event operators', 'super-ninety-four' ),
+						'body'  => __( 'You already run the rooms.', 'super-ninety-four' ),
 					),
 					array(
-						'title' => __( 'Firms', 'super-ninety-four' ),
-						'body'  => __( 'Want reciprocal reach — not another listing board.', 'super-ninety-four' ),
+						'title' => __( 'Hospitality companies', 'super-ninety-four' ),
+						'body'  => __( 'You already hold the keys.', 'super-ninety-four' ),
 					),
 					array(
-						'title' => __( 'Principals', 'super-ninety-four' ),
-						'body'  => __( 'Pay for discretion, not applause.', 'super-ninety-four' ),
+						'title' => __( 'Multi-family offices', 'super-ninety-four' ),
+						'body'  => __( 'You already move the estates.', 'super-ninety-four' ),
 					),
 				),
 			),
@@ -251,7 +294,7 @@ function snf_get_home_content() {
 				'cards' => array(
 					array(
 						'title' => __( 'Browsers', 'super-ninety-four' ),
-						'body'  => __( 'This desk doesn’t educate tourists.', 'super-ninety-four' ),
+						'body'  => __( 'No tours.', 'super-ninety-four' ),
 					),
 					array(
 						'title' => __( 'Almost affluent', 'super-ninety-four' ),
@@ -259,22 +302,27 @@ function snf_get_home_content() {
 					),
 					array(
 						'title' => __( 'Loud rooms', 'super-ninety-four' ),
-						'body'  => __( 'If your guestlist leaks, you don’t belong here.', 'super-ninety-four' ),
+						'body'  => __( 'Leaks stay outside.', 'super-ninety-four' ),
 					),
 					array(
 						'title' => __( 'Badge hunters', 'super-ninety-four' ),
-						'body'  => __( 'Status without spend stays outside.', 'super-ninety-four' ),
+						'body'  => __( 'Status without spend stays out.', 'super-ninety-four' ),
 					),
 					array(
 						'title' => __( 'Spectacle seekers', 'super-ninety-four' ),
-						'body'  => __( 'We sell alignment, not a scene.', 'super-ninety-four' ),
+						'body'  => __( 'Alignment, not a scene.', 'super-ninety-four' ),
 					),
 				),
 			),
 		),
+		'circuit' => array(
+			'title' => __( 'The circuit', 'super-ninety-four' ),
+			'lede'  => __( 'What membership unlocks.', 'super-ninety-four' ),
+			'cards' => snf_get_home_circuit_cards(),
+		),
 		'membership' => array(
 			'title'      => __( 'Membership', 'super-ninety-four' ),
-			'lede'       => __( 'Initiation is the filter. Dues keep the desk awake.', 'super-ninety-four' ),
+			'lede'       => __( 'Initiation filters. Dues keep the residency awake.', 'super-ninety-four' ),
 			'initiation' => array(
 				'label'  => __( 'Initiation fee', 'super-ninety-four' ),
 				'amount' => '$75,000.00',
@@ -287,7 +335,7 @@ function snf_get_home_content() {
 					'cadence'  => __( '/mo', 'super-ninety-four' ),
 					'term'     => __( 'for 12 months', 'super-ninety-four' ),
 					'benefits' => array(
-						__( 'North Carolina only — guest credentials on the Back Creek backway.', 'super-ninety-four' ),
+						__( 'North Carolina only — Back Creek credentials.', 'super-ninety-four' ),
 					),
 				),
 				array(
@@ -296,7 +344,7 @@ function snf_get_home_content() {
 					'cadence'  => __( '/mo', 'super-ninety-four' ),
 					'term'     => __( 'for 12 months', 'super-ninety-four' ),
 					'benefits' => array(
-						__( 'MA North Shore and New Hampshire only — Wyoma Square hospitality.', 'super-ninety-four' ),
+						__( 'MA North Shore & NH — Wyoma Square only.', 'super-ninety-four' ),
 					),
 				),
 				array(
@@ -305,7 +353,7 @@ function snf_get_home_content() {
 					'cadence'  => __( '/mo', 'super-ninety-four' ),
 					'term'     => __( 'for 12 months', 'super-ninety-four' ),
 					'benefits' => array(
-						__( 'Harrisburg / Back Creek → North Shore interstate — coach, credentials, desk.', 'super-ninety-four' ),
+						__( 'Back Creek → North Shore — coach + credentials.', 'super-ninety-four' ),
 					),
 				),
 			),
@@ -314,15 +362,22 @@ function snf_get_home_content() {
 				'url'   => '/apply',
 			),
 		),
-		/* YouTube newsletter + live video / audio teaser */
 		'newsletter' => array(
-			'title'      => __( 'The Zircoria Cryon Newsletter', 'super-ninety-four' ),
-			'lede'       => __( 'Films, live rooms, and circuit drops — subscribe and SureContact delivers the details.', 'super-ninety-four' ),
+			'title'      => __( 'The Zircoria Cryon Waiting List', 'super-ninety-four' ),
+			'lede'       => __( 'Circuit drops only.', 'super-ninety-four' ),
 			'youtubeUrl' => function_exists( 'snf_newsletter_youtube_url' ) ? snf_newsletter_youtube_url() : 'https://www.youtube.com/@williamslist',
 			'benefits'   => array(
-				__( 'Upcoming event updates and private invitations', 'super-ninety-four' ),
-				__( 'Every new YouTube video, as soon as it lands', 'super-ninety-four' ),
-				__( 'Live video and audio details delivered through SureContact', 'super-ninety-four' ),
+				__( 'Private invitations', 'super-ninety-four' ),
+				__( 'New films as they land', 'super-ninety-four' ),
+				__( 'Live links via SureContact', 'super-ninety-four' ),
+			),
+		),
+		'closing' => array(
+			'title' => __( 'Clear the bar — or don’t', 'super-ninety-four' ),
+			'lede'  => __( 'Apply if you’re already probable.', 'super-ninety-four' ),
+			'cta'   => array(
+				'label' => __( 'Apply for consideration', 'super-ninety-four' ),
+				'url'   => '/apply',
 			),
 		),
 	);

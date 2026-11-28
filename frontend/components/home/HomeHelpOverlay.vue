@@ -8,11 +8,19 @@ export type HelpCard = {
   cta?: string
 }
 
-defineProps<{
-  title: string
-  lede?: string
-  cards: HelpCard[]
-}>()
+withDefaults(
+  defineProps<{
+    title: string
+    lede?: string
+    cards: HelpCard[]
+    sectionId?: string
+    ctaFallback?: string
+  }>(),
+  {
+    sectionId: 'help',
+    ctaFallback: 'See membership',
+  },
+)
 
 function toHref(url?: string) {
   if (!url) return '#'
@@ -26,7 +34,7 @@ function toHref(url?: string) {
 </script>
 
 <template>
-  <section id="help" class="snf-section snf-frame snf-home-reveal">
+  <section :id="sectionId" class="snf-section snf-frame snf-home-reveal">
     <header class="snf-home-section__header snf-home-section__header--center">
       <h2 class="snf-home-section__title">{{ title }}</h2>
       <p v-if="lede" class="snf-home-section__lede">{{ lede }}</p>
@@ -53,7 +61,7 @@ function toHref(url?: string) {
           <span class="snf-home-overlay-card__title">{{ card.title }}</span>
           <span v-if="card.body" class="snf-home-overlay-card__body">{{ card.body }}</span>
           <span v-else-if="card.meta" class="snf-home-overlay-card__body">{{ card.meta }}</span>
-          <span class="snf-home-overlay-card__cta">{{ card.cta || 'Open the desk' }}</span>
+          <span class="snf-home-overlay-card__cta">{{ card.cta || ctaFallback }}</span>
         </span>
       </NuxtLink>
     </div>

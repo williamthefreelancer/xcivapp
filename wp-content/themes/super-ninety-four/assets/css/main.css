@@ -1012,6 +1012,18 @@ body.snf-nav-open {
 
 .snf-hero--home {
 	display: flex;
+	min-height: min(78dvh, 46rem);
+}
+
+.snf-hero__media {
+	pointer-events: none;
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
 }
 
 .snf-hero__veil {
@@ -1021,7 +1033,13 @@ body.snf-nav-open {
 	z-index: -1;
 	background:
 		radial-gradient(70% 55% at 50% 12%, rgba(243, 235, 232, 0.1) 0%, transparent 58%),
-		linear-gradient(180deg, rgba(27, 19, 19, 0.05) 0%, rgba(27, 19, 19, 0.28) 100%);
+		linear-gradient(180deg, rgba(27, 19, 19, 0.42) 0%, rgba(27, 19, 19, 0.72) 100%);
+}
+
+.snf-hero--home .snf-hero__veil {
+	background:
+		radial-gradient(70% 55% at 50% 12%, rgba(243, 235, 232, 0.08) 0%, transparent 58%),
+		linear-gradient(180deg, rgba(27, 19, 19, 0.55) 0%, rgba(27, 19, 19, 0.82) 100%);
 }
 
 .snf-hero__inner {
@@ -1247,6 +1265,8 @@ body.snf-nav-open {
 }
 
 #top,
+#society,
+#circuit,
 #help,
 #gatherings,
 #programs,
@@ -1255,6 +1275,26 @@ body.snf-nav-open {
 #newsletter,
 #apply-again {
 	scroll-margin-top: calc(var(--snf-header-offset, 5rem) + 0.75rem);
+}
+
+.snf-home-society__points {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	text-align: center;
+}
+
+.snf-home-society__point {
+	margin: 0;
+	max-width: 28rem;
+	color: var(--snf-ink-muted);
+	font-size: clamp(1rem, 1.6vw, 1.125rem);
+	line-height: 1.45;
+	text-wrap: pretty;
 }
 
 .snf-home-section__header--center {

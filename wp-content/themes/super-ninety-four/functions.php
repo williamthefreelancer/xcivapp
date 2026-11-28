@@ -1142,8 +1142,8 @@ function snf_primary_menu_items() {
 	$items = array(
 		array(
 			'type'    => 'link',
-			'label'   => __( 'Help', 'super-ninety-four' ),
-			'url'     => $home . '#help',
+			'label'   => __( 'Society', 'super-ninety-four' ),
+			'url'     => $home . '#society',
 			'current' => $is_front,
 		),
 		array(

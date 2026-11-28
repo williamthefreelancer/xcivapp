@@ -7,6 +7,7 @@ const props = withDefaults(
     titleLead?: string
     titleFocus?: string
     lede?: string
+    image?: string
     primaryLabel?: string
     primaryTo?: string
     secondaryLabel?: string
@@ -36,6 +37,15 @@ const hasStatementParts = computed(() => !!(titleLead.value && titleFocus.value)
     class="snf-hero"
     :class="compact ? 'snf-hero--compact' : 'snf-hero--home'"
   >
+    <img
+      v-if="image && !compact"
+      class="snf-hero__media"
+      :src="image"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      fetchpriority="high"
+    >
     <div class="snf-hero__veil" aria-hidden="true" />
     <div class="snf-frame snf-hero__inner">
       <template v-if="!compact">

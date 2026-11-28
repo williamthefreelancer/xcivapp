@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Newsletter thank you
- * Description: Post-subscribe thank-you for The Zircoria Cryon Newsletter.
+ * Description: Post-subscribe thank-you for The Zircoria Cryon Waiting List.
  *
  * @package Super_Ninety_Four
  */
@@ -27,8 +27,8 @@ get_header();
 				<?php
 				echo esc_html(
 					$is_dup
-						? __( 'That email was already subscribed to The Zircoria Cryon Newsletter.', 'super-ninety-four' )
-						: __( 'Welcome to The Zircoria Cryon Newsletter.', 'super-ninety-four' )
+						? __( 'That email was already subscribed to The Zircoria Cryon Waiting List.', 'super-ninety-four' )
+						: __( 'Welcome to The Zircoria Cryon Waiting List.', 'super-ninety-four' )
 				);
 				?>
 			</p>

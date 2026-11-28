@@ -6,7 +6,7 @@ const status = computed(() => {
 })
 
 useSeoMeta({
-  title: 'You’re on the list — The Zircoria Cryon Newsletter',
+  title: 'You’re on the list — The Zircoria Cryon Waiting List',
   description: 'Live video and audio details arrive through SureContact after you subscribe.',
 })
 </script>
@@ -17,8 +17,8 @@ useSeoMeta({
       brand="SUPER NINETY FOUR"
       title="You’re on the list"
       :lede="status === 'duplicate'
-        ? 'That email was already subscribed to The Zircoria Cryon Newsletter.'
-        : 'Welcome to The Zircoria Cryon Newsletter.'"
+        ? 'That email was already subscribed to The Zircoria Cryon Waiting List.'
+        : 'Welcome to The Zircoria Cryon Waiting List.'"
       compact
     />
 

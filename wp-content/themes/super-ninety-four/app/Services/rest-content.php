@@ -356,13 +356,14 @@ function snf_rest_content_home() {
 			'titleFocus' => isset( $hero['titleFocus'] ) ? $hero['titleFocus'] : '',
 			'lede'       => isset( $hero['lede'] ) ? $hero['lede'] : '',
 			'showBrand'  => ! empty( $hero['showBrand'] ),
+			'image'      => isset( $hero['image'] ) ? $hero['image'] : '',
 			'cta'        => array(
 				'label' => isset( $hero['cta']['label'] ) ? $hero['cta']['label'] : __( 'Apply', 'super-ninety-four' ),
 				'path'  => isset( $hero['cta']['url'] ) ? $hero['cta']['url'] : '/apply',
 			),
 			'secondary'  => array(
-				'label' => isset( $hero['secondary']['label'] ) ? $hero['secondary']['label'] : __( 'See how we help', 'super-ninety-four' ),
-				'path'  => isset( $hero['secondary']['url'] ) ? $hero['secondary']['url'] : '/#help',
+				'label' => isset( $hero['secondary']['label'] ) ? $hero['secondary']['label'] : __( 'Confirm fit', 'super-ninety-four' ),
+				'path'  => isset( $hero['secondary']['url'] ) ? $hero['secondary']['url'] : '/#fit',
 			),
 		),
 	);
@@ -408,7 +409,7 @@ function snf_rest_content_newsletter() {
 
 	return rest_ensure_response(
 		array(
-			'title'      => isset( $newsletter['title'] ) ? $newsletter['title'] : __( 'The Zircoria Cryon Newsletter', 'super-ninety-four' ),
+			'title'      => isset( $newsletter['title'] ) ? $newsletter['title'] : __( 'The Zircoria Cryon Waiting List', 'super-ninety-four' ),
 			'lede'       => isset( $newsletter['lede'] ) ? $newsletter['lede'] : __( 'Films, live rooms, and circuit drops — subscribe and SureContact delivers the details.', 'super-ninety-four' ),
 			'youtubeUrl' => isset( $newsletter['youtubeUrl'] )
 				? $newsletter['youtubeUrl']
@@ -521,7 +522,7 @@ function snf_rest_menu_item( $title, $path ) {
  */
 function snf_rest_content_menus() {
 	$primary = array(
-		snf_rest_menu_item( __( 'Help', 'super-ninety-four' ), '/#help' ),
+		snf_rest_menu_item( __( 'Society', 'super-ninety-four' ), '/#society' ),
 		snf_rest_menu_item( __( 'Fit', 'super-ninety-four' ), '/#fit' ),
 		snf_rest_menu_item( __( 'Membership', 'super-ninety-four' ), '/#pricing' ),
 		snf_rest_menu_item( __( 'Apply', 'super-ninety-four' ), '/apply' ),
