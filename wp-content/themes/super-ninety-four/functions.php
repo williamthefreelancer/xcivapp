@@ -1154,12 +1154,6 @@ function snf_primary_menu_items() {
 		),
 		array(
 			'type'    => 'link',
-			'label'   => __( 'Membership', 'super-ninety-four' ),
-			'url'     => $home . '#pricing',
-			'current' => false,
-		),
-		array(
-			'type'    => 'link',
 			'label'   => __( 'Apply', 'super-ninety-four' ),
 			'url'     => $apply_url,
 			'current' => $on_apply,

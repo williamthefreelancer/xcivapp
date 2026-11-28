@@ -50,7 +50,7 @@ function snf_get_home_hero() {
 		'titleLead'  => __( 'For highly probable,', 'super-ninety-four' ),
 		'titleFocus' => __( 'often affluent principals', 'super-ninety-four' ),
 		'lede'       => __( 'Inside the company circuit only.', 'super-ninety-four' ),
-		'image'      => get_template_directory_uri() . '/assets/images/events/city-club-private-party.webp',
+		'image'      => get_template_directory_uri() . '/assets/images/events/home-hero.webp',
 		'cta'        => array(
 			'label' => __( 'Apply', 'super-ninety-four' ),
 			'url'   => '/apply',
@@ -313,53 +313,6 @@ function snf_get_home_content() {
 						'body'  => __( 'Alignment, not a scene.', 'super-ninety-four' ),
 					),
 				),
-			),
-		),
-		'circuit' => array(
-			'title' => __( 'The circuit', 'super-ninety-four' ),
-			'lede'  => __( 'What membership unlocks.', 'super-ninety-four' ),
-			'cards' => snf_get_home_circuit_cards(),
-		),
-		'membership' => array(
-			'title'      => __( 'Membership', 'super-ninety-four' ),
-			'lede'       => __( 'Initiation filters. Dues keep the residency awake.', 'super-ninety-four' ),
-			'initiation' => array(
-				'label'  => __( 'Initiation fee', 'super-ninety-four' ),
-				'amount' => '$75,000.00',
-				'meta'   => __( 'Required. No exceptions.', 'super-ninety-four' ),
-			),
-			'plans'      => array(
-				array(
-					'name'     => __( 'Back Creek Plan', 'super-ninety-four' ),
-					'price'    => '$1,000.00',
-					'cadence'  => __( '/mo', 'super-ninety-four' ),
-					'term'     => __( 'for 12 months', 'super-ninety-four' ),
-					'benefits' => array(
-						__( 'North Carolina only — Back Creek credentials.', 'super-ninety-four' ),
-					),
-				),
-				array(
-					'name'     => __( 'Regions NE Plan', 'super-ninety-four' ),
-					'price'    => '$2,899.00',
-					'cadence'  => __( '/mo', 'super-ninety-four' ),
-					'term'     => __( 'for 12 months', 'super-ninety-four' ),
-					'benefits' => array(
-						__( 'MA North Shore & NH — Wyoma Square only.', 'super-ninety-four' ),
-					),
-				),
-				array(
-					'name'     => __( 'City to City', 'super-ninety-four' ),
-					'price'    => '$3,649.00',
-					'cadence'  => __( '/mo', 'super-ninety-four' ),
-					'term'     => __( 'for 12 months', 'super-ninety-four' ),
-					'benefits' => array(
-						__( 'Back Creek → North Shore — coach + credentials.', 'super-ninety-four' ),
-					),
-				),
-			),
-			'cta'        => array(
-				'label' => __( 'Apply for consideration', 'super-ninety-four' ),
-				'url'   => '/apply',
 			),
 		),
 		'newsletter' => array(

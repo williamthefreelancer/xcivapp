@@ -15,7 +15,6 @@ const fallbackMenus: SiteMenus = {
   primary: [
     { title: 'Society', path: '/#society' },
     { title: 'Fit', path: '/#fit' },
-    { title: 'Membership', path: '/#pricing' },
     { title: 'Apply', path: '/apply' },
   ],
   footer: [

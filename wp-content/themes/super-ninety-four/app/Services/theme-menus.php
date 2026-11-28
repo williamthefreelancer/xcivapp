@@ -32,10 +32,6 @@ function snf_get_theme_menu_blueprints() {
 			'url'   => $home . '#fit',
 		),
 		array(
-			'title' => __( 'Membership', 'super-ninety-four' ),
-			'url'   => $home . '#pricing',
-		),
-		array(
 			'title' => __( 'Apply', 'super-ninety-four' ),
 			'url'   => $apply_url,
 		),

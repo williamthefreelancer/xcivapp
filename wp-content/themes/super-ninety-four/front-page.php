@@ -10,8 +10,6 @@ $society    = isset( $home['society'] ) ? $home['society'] : array();
 $audience   = isset( $home['audience'] ) ? $home['audience'] : array();
 $for        = isset( $audience['for'] ) ? $audience['for'] : array();
 $not_for    = isset( $audience['not_for'] ) ? $audience['not_for'] : array();
-$circuit    = isset( $home['circuit'] ) ? $home['circuit'] : array();
-$membership = isset( $home['membership'] ) ? $home['membership'] : array();
 $newsletter = isset( $home['newsletter'] ) ? $home['newsletter'] : array();
 $closing    = isset( $home['closing'] ) ? $home['closing'] : array();
 
@@ -36,9 +34,6 @@ $cta_label = isset( $hero['cta']['label'] ) ? (string) $hero['cta']['label'] : _
 $cta_url   = isset( $hero['cta']['url'] ) ? snf_home_resolve_href( $hero['cta']['url'] ) : $apply_url;
 $sec_label = isset( $hero['secondary']['label'] ) ? (string) $hero['secondary']['label'] : __( 'Confirm fit', 'super-ninety-four' );
 $sec_url   = isset( $hero['secondary']['url'] ) ? snf_home_resolve_href( $hero['secondary']['url'] ) : '#fit';
-
-$mem_cta_label = isset( $membership['cta']['label'] ) ? (string) $membership['cta']['label'] : __( 'Apply for consideration', 'super-ninety-four' );
-$mem_cta_url   = isset( $membership['cta']['url'] ) ? snf_home_resolve_href( $membership['cta']['url'] ) : $apply_url;
 
 $closing_title = isset( $closing['title'] ) ? (string) $closing['title'] : __( 'Clear the bar — or don’t', 'super-ninety-four' );
 $closing_lede  = isset( $closing['lede'] ) ? (string) $closing['lede'] : __( 'Apply if you’re already probable.', 'super-ninety-four' );
@@ -142,99 +137,6 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 			<?php endif; ?>
 		</div>
 	</section>
-
-	<?php if ( ! empty( $circuit['cards'] ) ) : ?>
-		<section id="circuit" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-circuit-heading">
-			<header class="snf-home-section__header snf-home-section__header--center">
-				<h2 id="snf-home-circuit-heading" class="snf-home-section__title"><?php echo esc_html( $circuit['title'] ); ?></h2>
-				<?php if ( ! empty( $circuit['lede'] ) ) : ?>
-					<p class="snf-home-section__lede"><?php echo esc_html( $circuit['lede'] ); ?></p>
-				<?php endif; ?>
-			</header>
-			<div class="snf-home-overlay-grid">
-				<?php foreach ( $circuit['cards'] as $card ) : ?>
-					<?php
-					$card_href     = snf_home_resolve_href( isset( $card['url'] ) ? $card['url'] : '' );
-					$card_external = (bool) preg_match( '#^https?://#i', $card_href );
-					?>
-					<a
-						class="snf-home-overlay-card"
-						href="<?php echo esc_url( $card_href ); ?>"
-						<?php echo $card_external ? ' rel="noopener noreferrer"' : ''; ?>
-					>
-						<?php if ( ! empty( $card['image'] ) ) : ?>
-							<img
-								class="snf-home-overlay-card__img"
-								src="<?php echo esc_url( $card['image'] ); ?>"
-								alt="<?php echo esc_attr( $card['title'] ); ?>"
-								loading="lazy"
-								decoding="async"
-							>
-						<?php endif; ?>
-						<span class="snf-home-overlay-card__veil" aria-hidden="true"></span>
-						<span class="snf-home-overlay-card__copy">
-							<span class="snf-home-overlay-card__title"><?php echo esc_html( $card['title'] ); ?></span>
-							<?php if ( ! empty( $card['body'] ) ) : ?>
-								<span class="snf-home-overlay-card__body"><?php echo esc_html( $card['body'] ); ?></span>
-							<?php endif; ?>
-							<span class="snf-home-overlay-card__cta">
-								<?php echo esc_html( ! empty( $card['cta'] ) ? $card['cta'] : __( 'See membership', 'super-ninety-four' ) ); ?>
-							</span>
-						</span>
-					</a>
-				<?php endforeach; ?>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( $membership ) : ?>
-		<section id="pricing" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-membership-heading">
-			<header class="snf-home-section__header snf-home-section__header--center">
-				<h2 id="snf-home-membership-heading" class="snf-home-section__title"><?php echo esc_html( $membership['title'] ); ?></h2>
-				<?php if ( ! empty( $membership['lede'] ) ) : ?>
-					<p class="snf-home-section__lede"><?php echo esc_html( $membership['lede'] ); ?></p>
-				<?php endif; ?>
-			</header>
-
-			<?php if ( ! empty( $membership['initiation'] ) ) : ?>
-				<p class="snf-home-membership__initiation">
-					<span class="snf-home-membership__initiation-label"><?php echo esc_html( $membership['initiation']['label'] ); ?></span>
-					—
-					<strong class="snf-home-membership__initiation-amount"><?php echo esc_html( $membership['initiation']['amount'] ); ?></strong>
-					<?php if ( ! empty( $membership['initiation']['meta'] ) ) : ?>
-						<span class="snf-home-membership__initiation-meta">(<?php echo esc_html( $membership['initiation']['meta'] ); ?>)</span>
-					<?php endif; ?>
-				</p>
-			<?php endif; ?>
-
-			<?php if ( ! empty( $membership['plans'] ) ) : ?>
-				<div class="snf-home-plans">
-					<?php foreach ( $membership['plans'] as $plan ) : ?>
-						<article class="snf-home-plan">
-							<h3 class="snf-home-plan__name"><?php echo esc_html( $plan['name'] ); ?></h3>
-							<p class="snf-home-plan__price">
-								<span class="snf-home-plan__amount"><?php echo esc_html( $plan['price'] ); ?></span>
-								<span class="snf-home-plan__meta"><?php echo esc_html( trim( ( isset( $plan['cadence'] ) ? $plan['cadence'] : '' ) . ' ' . ( isset( $plan['term'] ) ? $plan['term'] : '' ) ) ); ?></span>
-							</p>
-							<?php if ( ! empty( $plan['benefits'] ) ) : ?>
-								<ul class="snf-home-plan__list">
-									<?php foreach ( $plan['benefits'] as $benefit ) : ?>
-										<li><?php echo esc_html( $benefit ); ?></li>
-									<?php endforeach; ?>
-								</ul>
-							<?php endif; ?>
-						</article>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
-
-			<div class="snf-home-section__actions snf-home-section__actions--center">
-				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $mem_cta_url ); ?>">
-					<?php echo esc_html( $mem_cta_label ); ?>
-				</a>
-			</div>
-		</section>
-	<?php endif; ?>
 
 	<section id="newsletter" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-newsletter-heading">
 		<div class="snf-home-newsletter">
