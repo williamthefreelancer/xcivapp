@@ -31,10 +31,6 @@ get_header();
 			<h1 class="snf-expo__title"><?php echo esc_html( $title ); ?></h1>
 			<p class="snf-hub__lede"><?php echo esc_html( $lede ); ?></p>
 
-			<div class="snf-dashboard__search snf-expo__search" data-figma-slot="expo-search">
-				<?php get_template_part( 'template-parts/search', 'events' ); ?>
-			</div>
-
 			<div
 				id="snf-marketplace-chips"
 				class="snf-marketplace__chips"

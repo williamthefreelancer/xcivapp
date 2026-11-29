@@ -434,38 +434,6 @@ function snf_ticket_commerce_default_for_slug( $slug ) {
 			'upsells'         => array(),
 			'interactivities' => array(),
 		),
-		'the-city-club-private-party'           => array(
-			'enabled'         => true,
-			'tiers'           => array(
-				array(
-					'id'          => 'private-party',
-					'label'       => __( 'City Club private party seat', 'super-ninety-four' ),
-					'description' => __( 'Closed-room City Clubs gathering admission.', 'super-ninety-four' ),
-					'price'       => 397,
-					'capacity'    => 40,
-				),
-			),
-			'addons'          => array(
-				array(
-					'id'      => 'guest-pass',
-					'label'   => __( 'Accompanied guest pass', 'super-ninety-four' ),
-					'price'   => 197,
-					'kind'    => 'guest',
-					'upsell'  => true,
-					'max_qty' => 2,
-				),
-			),
-			'upsells'         => array(
-				array(
-					'id'     => 'hospitality-desk',
-					'label'  => __( 'Private hospitality desk', 'super-ninety-four' ),
-					'price'  => 275,
-					'kind'   => 'hospitality',
-					'upsell' => true,
-				),
-			),
-			'interactivities' => array(),
-		),
 		'the-lifestyle-concierge-club-workshop' => array(
 			'enabled'         => true,
 			'tiers'           => array(
@@ -568,7 +536,6 @@ function snf_ticket_commerce_experience_for_slug( $slug ) {
 		'the-township-adventures-event'         => 'immerse',
 		'the-eight-hundred-plus-journeys-event' => 'immerse',
 		'the-eight-hundred-plus-journeys'       => 'immerse',
-		'the-city-club-private-party'           => 'gathering',
 		'the-lifestyle-concierge-club-workshop' => 'workshop',
 	);
 
@@ -694,7 +661,6 @@ function snf_ticket_commerce_seed_known_products() {
 	$slugs = array(
 		'the-township-adventures-event',
 		'the-eight-hundred-plus-journeys-event',
-		'the-city-club-private-party',
 		'the-lifestyle-concierge-club-workshop',
 	);
 

@@ -46,11 +46,6 @@ $i18n    = isset( $boot['i18n'] ) ? $boot['i18n'] : array();
 								<?php esc_html_e( 'Select events', 'super-ninety-four' ); ?>
 							</a>
 						<?php endif; ?>
-						<?php if ( ! empty( $boot['expoUrl'] ) ) : ?>
-							<a class="snf-community__cta snf-community__cta--ghost" href="<?php echo esc_url( $boot['expoUrl'] ); ?>">
-								<?php esc_html_e( 'Expo marketplace', 'super-ninety-four' ); ?>
-							</a>
-						<?php endif; ?>
 					</div>
 
 					<ul class="snf-community__grid" id="snf-community-circles" role="list">

@@ -5,9 +5,15 @@ const { api } = useWpApi()
 const config = useRuntimeConfig()
 
 const openAdmission = new Set([
-  'the-city-club-private-party',
   'the-lifestyle-concierge-club-workshop',
 ])
+
+if (slug.value === 'the-city-club-private-party') {
+  await navigateTo('/thank-you/the-lifestyle-concierge-club-workshop', {
+    redirectCode: 301,
+    query: route.query as Record<string, string>,
+  })
+}
 
 if (!openAdmission.has(slug.value)) {
   await navigateTo('/order-received/' + (route.query.order || ''), { redirectCode: 302 })

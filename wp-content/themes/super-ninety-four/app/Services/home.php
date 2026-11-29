@@ -86,7 +86,6 @@ function snf_home_icon_svg( $name ) {
  * @return array<int, array<string, mixed>>
  */
 function snf_get_home_help_cards() {
-	$img_base     = get_template_directory_uri() . '/assets/images/services/';
 	$workshop_img = function_exists( 'snf_get_event_default_image_url' )
 		? snf_get_event_default_image_url( 'the-lifestyle-concierge-club-workshop' )
 		: get_template_directory_uri() . '/assets/images/events/lcc-workshop.jpg';
@@ -95,22 +94,6 @@ function snf_get_home_help_cards() {
 		: '/product/the-lifestyle-concierge-club-workshop';
 
 	$cards = array(
-		array(
-			'title' => __( 'Litter Pickup Service', 'super-ninety-four' ),
-			'meta'  => __( 'Parking lots · Commercial grounds', 'super-ninety-four' ),
-			'body'  => __( 'Lots look like you mean business — overnight, not eventually.', 'super-ninety-four' ),
-			'url'   => 'https://www.litterpickupserviceatsuperninetyfour.com/',
-			'image' => $img_base . 'litter-pickup-service-image-2.jpg',
-			'cta'   => __( 'Open the desk', 'super-ninety-four' ),
-		),
-		array(
-			'title' => __( 'Line Sitting & Courier', 'super-ninety-four' ),
-			'meta'  => __( 'Busy lines · Shopping runs · Handoffs', 'super-ninety-four' ),
-			'body'  => __( 'Hold the line. Move the goods. Stay off the guestlist.', 'super-ninety-four' ),
-			'url'   => 'https://www.xcivcourier.com/',
-			'image' => $img_base . 'lifestyle-service-image-1.jpg',
-			'cta'   => __( 'Open the desk', 'super-ninety-four' ),
-		),
 		array(
 			'title' => __( 'The Lifestyle Concierge Club Workshop', 'super-ninety-four' ),
 			'meta'  => __( 'Open admission · Circuit operators', 'super-ninety-four' ),

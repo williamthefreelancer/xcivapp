@@ -7,7 +7,6 @@ const router = useRouter()
 const eventLandingSlugs = new Set([
   'the-township-adventures-event',
   'the-eight-hundred-plus-journeys-event',
-  'the-city-club-private-party',
   'harris-houston-to-wyoma-square',
   'wyoma-square-to-harris-houston',
   'harrisburg-to-lynn',
@@ -17,6 +16,10 @@ const eventLandingSlugs = new Set([
   'the-northshore-experience',
   'the-dirty-pub-hour',
 ])
+
+if (slug.value === 'the-city-club-private-party') {
+  await navigateTo('/product/the-lifestyle-concierge-club-workshop', { redirectCode: 301 })
+}
 
 if (eventLandingSlugs.has(slug.value)) {
   await navigateTo(`/events/${slug.value}`, { redirectCode: 301 })

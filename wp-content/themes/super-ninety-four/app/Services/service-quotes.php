@@ -420,7 +420,7 @@ function snf_ensure_service_quote_product( $slug ) {
  * Remove retired service Woo products (litter/courier → sister sites; janitorial removed).
  */
 function snf_retire_external_service_quote_products() {
-	if ( get_option( 'snf_retired_service_quote_products_v2' ) ) {
+	if ( get_option( 'snf_retired_service_quote_products_v4' ) ) {
 		return;
 	}
 
@@ -428,19 +428,30 @@ function snf_retire_external_service_quote_products() {
 		'litter-pickup-service',
 		'professional-line-sitting-courier-service',
 		'janitorial-cleaning-service',
+		'grounds-litter-pickup',
+		'line-sitting-service',
+		'courier-service',
+		'professional-line-sitting-service',
+		'commercial-janitor-cleaning',
+		'service-inquiries',
+		'parking-lot-commercial-grounds-cleaning',
+		'commercial-janitorial-cleaning-consulting',
 	);
 
 	foreach ( $retire as $slug ) {
-		$post = get_page_by_path( $slug, OBJECT, 'product' );
-		if ( $post instanceof WP_Post ) {
-			wp_trash_post( (int) $post->ID );
+		foreach ( array( 'product', 'page', 'event', 'post' ) as $post_type ) {
+			$post = get_page_by_path( $slug, OBJECT, $post_type );
+			if ( $post instanceof WP_Post ) {
+				wp_delete_post( (int) $post->ID, true );
+			}
 		}
 	}
 
-	update_option( 'snf_retired_service_quote_products_v2', 1, false );
+	update_option( 'snf_retired_service_quote_products_v4', 1, false );
 }
 add_action( 'after_switch_theme', 'snf_retire_external_service_quote_products' );
 add_action( 'admin_init', 'snf_retire_external_service_quote_products', 32 );
+add_action( 'init', 'snf_retire_external_service_quote_products', 32 );
 
 /**
  * Ensure remaining service quote Woo products exist.

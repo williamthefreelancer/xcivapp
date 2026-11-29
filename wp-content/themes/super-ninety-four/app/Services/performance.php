@@ -83,6 +83,11 @@ function snf_needs_buddypress_assets() {
  * @return bool
  */
 function snf_needs_marketplace_assets() {
+	// Catalog / Expo / Select Events surfaces retired with home-only pages.
+	if ( get_option( 'snf_home_only_pages_v1' ) === '1' ) {
+		return (bool) apply_filters( 'snf_needs_marketplace_assets', false );
+	}
+
 	$needed = ( function_exists( 'snf_is_expo_marketplace_page' ) && snf_is_expo_marketplace_page() )
 		|| ( function_exists( 'is_shop' ) && is_shop() )
 		|| ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() )

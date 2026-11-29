@@ -8,11 +8,6 @@ export function initMarketplace() {
     return;
   }
 
-  var $form = $("#snf-search-events");
-  if (!$form.length) {
-    return;
-  }
-
   var $root = $(".snf-expo, .snf-archive").first();
   var $chips = $("#snf-marketplace-chips");
   var $results = $("#snf-marketplace-results");
@@ -20,13 +15,18 @@ export function initMarketplace() {
   var $serpList = $(".snf-serp__list");
   var $serpStats = $(".snf-serp__stats");
   var $serpEmpty = $(".snf-serp__empty");
+  var $form = $("#snf-search-events");
   var $input = $form.find('input[name="q"]');
   var activeCat = "";
   var timer = null;
   var lastXhr = null;
-  var fallbackShop = cfg.shopUrl || $form.attr("action") || "/shop/";
+  var fallbackShop = cfg.shopUrl || ($form.length ? $form.attr("action") : "") || "/shop/";
   var surface = cfg.surface || ($root.hasClass("snf-expo--directory") ? "expo" : "shop");
   var isDirectory = surface === "expo" && $root.hasClass("snf-expo--directory");
+
+  if (!$root.length && !$chips.length) {
+    return;
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -37,7 +37,14 @@ export function initMarketplace() {
   }
 
   function currentQuery() {
-    return $.trim($input.val() || "");
+    if ($input.length) {
+      return $.trim($input.val() || "");
+    }
+    try {
+      return $.trim(new URLSearchParams(window.location.search).get("q") || "");
+    } catch (e) {
+      return "";
+    }
   }
 
   function setBusy(busy) {
@@ -375,17 +382,21 @@ export function initMarketplace() {
     fetchMarketplace({ fallback: false });
   });
 
-  $form.on("submit", function (event) {
-    event.preventDefault();
-    if (timer) {
-      clearTimeout(timer);
-    }
-    fetchMarketplace({ fallback: true });
-  });
+  if ($form.length) {
+    $form.on("submit", function (event) {
+      event.preventDefault();
+      if (timer) {
+        clearTimeout(timer);
+      }
+      fetchMarketplace({ fallback: true });
+    });
+  }
 
-  $input.on("input", function () {
-    scheduleFetch();
-  });
+  if ($input.length) {
+    $input.on("input", function () {
+      scheduleFetch();
+    });
+  }
 
   // If the page loaded with q or product_cat, hydrate async results.
   if (currentQuery() || activeCat) {

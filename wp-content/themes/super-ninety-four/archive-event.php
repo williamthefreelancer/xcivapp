@@ -21,14 +21,10 @@ if ( $query ) {
 $events_query = new WP_Query( $args );
 $service_results = snf_get_service_inquiry_search_results( $query );
 $result_count  = (int) $events_query->found_posts + count( $service_results );
-$display_query = $query ? $query : __( 'events & services', 'super-ninety-four' );
+$display_query = $query ? $query : __( 'events', 'super-ninety-four' );
 ?>
 <main class="snf-page snf-archive">
-	<section class="snf-page__frame snf-container" aria-label="<?php esc_attr_e( 'Search events and services', 'super-ninety-four' ); ?>">
-		<div class="snf-archive__search">
-			<?php get_template_part( 'template-parts/search', 'events' ); ?>
-		</div>
-
+	<section class="snf-page__frame snf-container" aria-label="<?php esc_attr_e( 'Events', 'super-ninety-four' ); ?>">
 		<div class="snf-serp">
 			<p class="snf-serp__stats">
 				<?php

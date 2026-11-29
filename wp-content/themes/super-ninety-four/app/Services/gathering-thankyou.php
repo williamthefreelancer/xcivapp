@@ -2,10 +2,9 @@
 /**
  * Open-admission gathering thank-you pages + post-purchase booking desk.
  *
- * After e-ticket checkout for City Club Private Party or Lifestyle Concierge
- * Workshop, buyers land on a custom thank-you page with an in-person booking
- * form (Harris Houston / Charlotte–Harrisburg, undisclosed location) and three
- * blunt open-ended questions.
+ * After e-ticket checkout for the Lifestyle Concierge Workshop, buyers land on
+ * a custom thank-you page with an in-person booking form (Harris Houston /
+ * Charlotte–Harrisburg, undisclosed location) and three blunt open-ended questions.
  *
  * @package Super_Ninety_Four
  */
@@ -21,9 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function snf_get_open_admission_event_slugs() {
 	$slugs = array();
-	if ( function_exists( 'snf_get_city_club_private_party_slug' ) ) {
-		$slugs[] = snf_get_city_club_private_party_slug();
-	}
 	if ( function_exists( 'snf_get_workshop_product_slug' ) ) {
 		$slugs[] = snf_get_workshop_product_slug();
 	}
@@ -59,12 +55,6 @@ function snf_is_open_admission_event( $post = null ) {
  */
 function snf_get_gathering_thankyou_catalog() {
 	$catalog = array(
-		'the-city-club-private-party'           => array(
-			'page_slug'  => 'thank-you-city-club-private-party',
-			'title'      => __( 'City Club Private Party — you’re confirmed', 'super-ninety-four' ),
-			'lede'       => __( 'Your e-ticket is secured. Book an in-person conversation in the Harris Houston / Charlotte–Harrisburg area (undisclosed location) so we can hear the blunt version of what you’re dealing with.', 'super-ninety-four' ),
-			'event_name' => __( 'The City Club Private Party', 'super-ninety-four' ),
-		),
 		'the-lifestyle-concierge-club-workshop' => array(
 			'page_slug'  => 'thank-you-lifestyle-concierge-club-workshop',
 			'title'      => __( 'Lifestyle Concierge Workshop — you’re confirmed', 'super-ninety-four' ),

@@ -36,7 +36,6 @@ const reciprocalSlugs = new Set(reciprocalProducts.map((p) => p.slug))
 const eventLandingSlugs = new Set([
   'the-township-adventures-event',
   'the-eight-hundred-plus-journeys-event',
-  'the-city-club-private-party',
   'harris-houston-to-wyoma-square',
   'wyoma-square-to-harris-houston',
   'harrisburg-to-lynn',
@@ -47,8 +46,22 @@ const eventLandingSlugs = new Set([
   'the-dirty-pub-hour',
 ])
 
+const retiredCatalogSlugs = new Set([
+  'the-city-club-private-party',
+  'litter-pickup-service',
+  'professional-line-sitting-courier-service',
+  'janitorial-cleaning-service',
+  'grounds-litter-pickup',
+  'line-sitting-service',
+  'courier-service',
+  'professional-line-sitting-service',
+  'commercial-janitor-cleaning',
+])
+
 const catalogProducts = computed(() =>
-  (data.value || []).filter((p) => p?.slug && !reciprocalSlugs.has(p.slug)),
+  (data.value || []).filter(
+    (p) => p?.slug && !reciprocalSlugs.has(p.slug) && !retiredCatalogSlugs.has(p.slug),
+  ),
 )
 
 function productPath(p: { slug?: string; categories?: Array<{ slug?: string }> }) {

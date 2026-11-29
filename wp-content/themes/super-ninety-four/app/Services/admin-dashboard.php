@@ -911,14 +911,7 @@ function snf_admin_count_terms( $taxonomy ) {
  */
 function snf_admin_page_health_rows() {
 	$slugs = array(
-		'videos-audio'                 => __( 'Videos & Audio hub', 'super-ninety-four' ),
-		'community'                    => __( 'Community', 'super-ninety-four' ),
-		'messages'                     => __( 'Messages', 'super-ninety-four' ),
-		'expo'                         => __( 'Expo marketplace', 'super-ninety-four' ),
-		'select-events-by-members'     => __( 'Select Events (members)', 'super-ninety-four' ),
-		'select-events-by-non-members' => __( 'Select Events (public)', 'super-ninety-four' ),
-		'apply'                        => __( 'Apply', 'super-ninety-four' ),
-		'member-login'                 => __( 'Member login', 'super-ninety-four' ),
+		'home' => __( 'Home', 'super-ninety-four' ),
 	);
 
 	$rows = array();
@@ -1591,7 +1584,7 @@ function snf_admin_render_events() {
 
 		<section class="snf-admin__panel">
 			<h2><?php esc_html_e( 'Front-end surfaces', 'super-ninety-four' ); ?></h2>
-			<p class="snf-admin__panel-desc"><?php esc_html_e( 'Member and public Select Events pages plus the CPT archive.', 'super-ninety-four' ); ?></p>
+			<p class="snf-admin__panel-desc"><?php esc_html_e( 'Member and public Select Events pages (CPT / shop archives are retired).', 'super-ninety-four' ); ?></p>
 			<ul class="snf-admin__list">
 				<?php
 				$links = array(
@@ -1610,10 +1603,6 @@ function snf_admin_render_events() {
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
-				<li>
-					<span><?php esc_html_e( 'Events archive', 'super-ninety-four' ); ?></span>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'event' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View', 'super-ninety-four' ); ?></a>
-				</li>
 			</ul>
 		</section>
 
@@ -1904,14 +1893,6 @@ function snf_admin_render_media() {
 					<?php else : ?>
 						<span class="snf-admin__pill snf-admin__pill--bad"><?php esc_html_e( 'Missing', 'super-ninety-four' ); ?></span>
 					<?php endif; ?>
-				</li>
-				<li>
-					<span><?php esc_html_e( 'Video archive', 'super-ninety-four' ); ?></span>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'snf_video' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View', 'super-ninety-four' ); ?></a>
-				</li>
-				<li>
-					<span><?php esc_html_e( 'Audio archive', 'super-ninety-four' ); ?></span>
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'snf_audio' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View', 'super-ninety-four' ); ?></a>
 				</li>
 			</ul>
 		</section>
@@ -2243,17 +2224,9 @@ function snf_admin_render_rfqs() {
 	<div class="snf-admin__grid snf-admin__grid--panels">
 		<section class="snf-admin__panel">
 			<h2><?php esc_html_e( 'Quick actions', 'super-ninety-four' ); ?></h2>
-			<p class="snf-admin__panel-desc"><?php esc_html_e( 'Open the RFQ inbox or front-end Expo surface where quotes are collected.', 'super-ninety-four' ); ?></p>
+			<p class="snf-admin__panel-desc"><?php esc_html_e( 'Open the RFQ inbox. The Expo marketplace archive surface is retired.', 'super-ninety-four' ); ?></p>
 			<div class="snf-admin__actions">
 				<a class="snf-admin__btn" href="<?php echo esc_url( admin_url( 'edit.php?post_type=snf_rfq' ) ); ?>"><?php esc_html_e( 'All RFQs', 'super-ninety-four' ); ?></a>
-				<?php
-				$expo = get_page_by_path( 'expo' );
-				if ( $expo ) :
-					?>
-					<a class="snf-admin__btn snf-admin__btn--ghost" href="<?php echo esc_url( get_permalink( $expo ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View Expo', 'super-ninety-four' ); ?></a>
-				<?php else : ?>
-					<span class="snf-admin__pill snf-admin__pill--bad"><?php esc_html_e( 'Expo page missing', 'super-ninety-four' ); ?></span>
-				<?php endif; ?>
 			</div>
 		</section>
 

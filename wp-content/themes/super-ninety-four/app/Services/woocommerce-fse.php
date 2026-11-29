@@ -69,6 +69,11 @@ function snf_wc_store_page_shells() {
  * Templates are re-applied every request; body shortcodes only when missing.
  */
 function snf_wc_ensure_store_pages() {
+	// Home-only mode: do not recreate WooCommerce store pages.
+	if ( get_option( 'snf_home_only_pages_v1' ) === '1' ) {
+		return;
+	}
+
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
@@ -90,8 +95,7 @@ function snf_wc_ensure_store_pages() {
 		}
 
 		if ( 'shop' === $key ) {
-			// Shop uses FSE templates/archive-product.html via Woo's ProductCatalogTemplate
-			// get_post_metadata filter (virtual archive-product slug). Leave it alone.
+			// Shop catalog templates retired; archive requests redirect home.
 			continue;
 		}
 

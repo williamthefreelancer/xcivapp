@@ -8,29 +8,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Enable WooCommerce theme support and strip default shop chrome.
+ * WooCommerce theme support retired (home-only / no catalog SERP).
+ *
+ * Do not call add_theme_support( 'woocommerce' ). Helper mappers below may
+ * still run for admin/REST callers; public shop archives redirect home.
  */
 function snf_woocommerce_setup() {
-	add_theme_support( 'woocommerce' );
-
-	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
-	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
-	remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
-	remove_action( 'woocommerce_before_shop_loop', 'woocommerce_output_all_notices', 10 );
-	remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
-	remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
-	remove_action( 'woocommerce_after_shop_loop', 'woocommerce_pagination', 10 );
-	remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
-
-	// Use the hybrid sidebar instead of default Woo My Account nav.
-	remove_action( 'woocommerce_account_navigation', 'woocommerce_account_navigation' );
+	remove_theme_support( 'woocommerce' );
 }
-add_action( 'after_setup_theme', 'snf_woocommerce_setup' );
+add_action( 'after_setup_theme', 'snf_woocommerce_setup', 20 );
 
 /**
- * Keep My Account on the Figma-ready account shell template.
+ * My Account shell — skipped in home-only mode (page deleted).
  */
 function snf_woocommerce_ensure_account_template() {
+	if ( get_option( 'snf_home_only_pages_v1' ) === '1' ) {
+		return;
+	}
 	if ( ! function_exists( 'wc_get_page_id' ) ) {
 		return;
 	}
@@ -48,9 +42,12 @@ function snf_woocommerce_ensure_account_template() {
 add_action( 'init', 'snf_woocommerce_ensure_account_template', 25 );
 
 /**
- * Keep the shop publicly reachable so the SERP archive can render.
+ * Store-live toggle — skipped in home-only mode.
  */
 function snf_woocommerce_ensure_store_live() {
+	if ( get_option( 'snf_home_only_pages_v1' ) === '1' ) {
+		return;
+	}
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
@@ -70,13 +67,12 @@ add_action( 'init', 'snf_woocommerce_ensure_store_live', 5 );
  */
 function snf_get_serp_product_categories() {
 	return array(
-		'events'   => __( 'Events', 'super-ninety-four' ),
-		'services' => __( 'Services', 'super-ninety-four' ),
+		'events' => __( 'Events', 'super-ninety-four' ),
 	);
 }
 
 /**
- * Ensure Events and Services product categories exist.
+ * Ensure Events product category exists.
  */
 function snf_ensure_serp_product_categories() {
 	if ( ! taxonomy_exists( 'product_cat' ) ) {
@@ -166,11 +162,7 @@ function snf_get_listing_favicon_relative_path( $slug ) {
 		/* Brand marks when they read at favicon size; Phosphor MIT otherwise. */
 		'the-township-adventures-event'             => 'ui/buildings.svg',
 		'the-eight-hundred-plus-journeys-event'     => 'ui/car.svg',
-		'the-city-club-private-party'               => 'ui/buildings.svg',
 		'the-lifestyle-concierge-club-workshop'     => 'ui/chalkboard-teacher.svg',
-		'litter-pickup-service'                     => 'ui/broom.svg',
-		'professional-line-sitting-courier-service' => 'ui/person-simple-walk.svg',
-		'janitorial-cleaning-service'               => 'ui/sparkle.svg',
 		'the-clubs-at-back-creek'                   => 'ui/buildings.svg',
 		'the-badlands-bra-club'                     => 'female-body-icon.svg',
 		'the-clubs-at-wyoma-square'                 => 'ui/map-pin.svg',
@@ -349,11 +341,6 @@ function snf_get_default_event_product_serp_meta() {
 			'when'     => __( 'Invite-only city-to-city immersion', 'super-ninety-four' ),
 			'action'   => __( 'View invite-only event', 'super-ninety-four' ),
 		),
-		'the-city-club-private-party'           => array(
-			'location' => __( 'City Clubs private circuit', 'super-ninety-four' ),
-			'when'     => __( 'Private City Clubs gathering', 'super-ninety-four' ),
-			'action'   => __( 'View event', 'super-ninety-four' ),
-		),
 		'the-lifestyle-concierge-club-workshop' => array(
 			'location' => __( 'Open admission workshop', 'super-ninety-four' ),
 			'when'     => __( 'Guest workshop', 'super-ninety-four' ),
@@ -411,7 +398,6 @@ function snf_get_default_product_brand_map() {
 	return array(
 		'the-township-adventures-event'         => array( 'the-clubs-at-back-creek', 'the-clubs-at-wyoma-square', 'the-city-clubs-at-super-ninety-four' ),
 		'the-eight-hundred-plus-journeys-event' => array( 'the-clubs-at-back-creek', 'the-clubs-at-wyoma-square', 'the-city-clubs-at-super-ninety-four' ),
-		'the-city-club-private-party'           => 'the-city-clubs-at-super-ninety-four',
 		'harris-houston-to-wyoma-square'        => array( 'the-clubs-at-back-creek', 'the-clubs-at-wyoma-square' ),
 		'wyoma-square-to-harris-houston'        => array( 'the-clubs-at-back-creek', 'the-clubs-at-wyoma-square' ),
 		'harrisburg-to-lynn'                    => array( 'the-clubs-at-back-creek', 'the-clubs-at-wyoma-square' ),

@@ -19,10 +19,9 @@ define( 'SNF_THEME_MENUS_LOADED', true );
  */
 function snf_get_theme_menu_blueprints() {
 	$home = trailingslashit( home_url( '/' ) );
-	$apply_url = function_exists( 'snf_get_apply_landing_url' )
-		? snf_get_apply_landing_url()
-		: snf_get_page_url( 'apply' );
-	$primary   = array(
+
+	// Home-only site: keep nav anchors on the front page.
+	$primary = array(
 		array(
 			'title' => __( 'Society', 'super-ninety-four' ),
 			'url'   => $home . '#society',
@@ -31,61 +30,12 @@ function snf_get_theme_menu_blueprints() {
 			'title' => __( 'Fit', 'super-ninety-four' ),
 			'url'   => $home . '#fit',
 		),
-		array(
-			'title' => __( 'Apply', 'super-ninety-four' ),
-			'url'   => $apply_url,
-		),
 	);
-
-	$account = array(
-		array(
-			'title' => __( 'Dashboard', 'super-ninety-four' ),
-			'url'   => function_exists( 'snf_get_dashboard_url' ) ? snf_get_dashboard_url() : home_url( '/my-account/' ),
-		),
-		array(
-			'title' => __( 'Select Events', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'select-events-by-members' ),
-		),
-		array(
-			'title' => __( 'Community', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'community' ),
-		),
-		array(
-			'title' => __( 'Messages', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'messages' ),
-		),
-		array(
-			'title' => __( 'Membership', 'super-ninety-four' ),
-			'url'   => function_exists( 'snf_get_woo_account_url' ) ? snf_get_woo_account_url( 'membership' ) : home_url( '/my-account/membership/' ),
-		),
-		array(
-			'title' => __( 'Tickets', 'super-ninety-four' ),
-			'url'   => function_exists( 'snf_get_woo_account_url' ) ? snf_get_woo_account_url( 'tickets' ) : home_url( '/my-account/tickets/' ),
-		),
-		array(
-			'title' => __( 'Orders', 'super-ninety-four' ),
-			'url'   => function_exists( 'snf_get_woo_account_url' ) ? snf_get_woo_account_url( 'orders' ) : home_url( '/my-account/orders/' ),
-		),
-		array(
-			'title' => __( 'Profile', 'super-ninety-four' ),
-			'url'   => function_exists( 'snf_get_woo_account_url' ) ? snf_get_woo_account_url( 'edit-account' ) : home_url( '/my-account/edit-account/' ),
-		),
-	);
-
-	$footer = array();
-	if ( function_exists( 'snf_get_footer_legal_links' ) ) {
-		foreach ( snf_get_footer_legal_links() as $link ) {
-			$footer[] = array(
-				'title' => $link['label'],
-				'url'   => $link['url'],
-			);
-		}
-	}
 
 	return array(
 		'primary' => $primary,
-		'account' => $account,
-		'footer'  => $footer,
+		'account' => array(),
+		'footer'  => array(),
 	);
 }
 
@@ -146,7 +96,7 @@ function snf_ensure_theme_menus() {
 	}
 
 	$force   = (bool) get_option( 'snf_theme_menus_force_resync' );
-	$version = '2.36.0-apply-city-club-drop-gatherings';
+	$version = '2.40.0-home-only-pages';
 	if ( ! $force && get_option( 'snf_theme_menus_version' ) === $version ) {
 		return;
 	}

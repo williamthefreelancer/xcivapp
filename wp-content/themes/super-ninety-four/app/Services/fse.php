@@ -54,7 +54,6 @@ function snf_fse_view_map() {
 		'woocommerce-account'   => 'page-templates/woocommerce-account.php',
 		'woocommerce-cart'      => 'page-templates/woocommerce-cart.php',
 		'woocommerce-checkout'  => 'page-templates/woocommerce-checkout.php',
-		'archive-product'       => 'woocommerce/archive-product.php',
 		'single-product'        => 'woocommerce/single-product.php',
 	);
 }

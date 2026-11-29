@@ -66,86 +66,12 @@ function snf_get_bp_profile_url( $user_id = 0 ) {
  * @return array<int, array{slug:string,label:string,url:string,group?:string}>
  */
 function snf_get_account_hub_nav() {
-	$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-
 	$items = array(
 		array(
-			'slug'  => 'dashboard',
-			'label' => __( 'Dashboard', 'super-ninety-four' ),
-			'url'   => snf_get_dashboard_url(),
+			'slug'  => 'home',
+			'label' => __( 'Home', 'super-ninety-four' ),
+			'url'   => home_url( '/' ),
 			'group' => 'home',
-		),
-		array(
-			'slug'  => 'events',
-			'label' => __( 'Select Events', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'select-events-by-members' ),
-			'group' => 'catalog',
-		),
-		array(
-			'slug'  => 'inquiries',
-			'label' => __( 'Inquiries', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'inquiries' ),
-			'group' => 'catalog',
-		),
-		array(
-			'slug'  => 'reciprocal',
-			'label' => __( 'Reciprocal', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'find-other-reciprocal-programs' ),
-			'group' => 'catalog',
-		),
-		array(
-			'slug'  => 'listings',
-			'label' => __( 'Listings', 'super-ninety-four' ),
-			'url'   => $shop_url ? $shop_url : home_url( '/shop/' ),
-			'group' => 'catalog',
-		),
-		array(
-			'slug'  => 'orders',
-			'label' => __( 'Orders', 'super-ninety-four' ),
-			'url'   => snf_get_woo_account_url( 'orders' ),
-			'group' => 'commerce',
-		),
-		array(
-			'slug'  => 'tickets',
-			'label' => __( 'Tickets', 'super-ninety-four' ),
-			'url'   => snf_get_woo_account_url( 'tickets' ),
-			'group' => 'commerce',
-		),
-		array(
-			'slug'  => 'membership',
-			'label' => __( 'Membership', 'super-ninety-four' ),
-			'url'   => snf_get_woo_account_url( 'membership' ),
-			'group' => 'commerce',
-		),
-		array(
-			'slug'  => 'billing',
-			'label' => __( 'Billing', 'super-ninety-four' ),
-			'url'   => snf_get_woo_account_url( 'edit-address' ),
-			'group' => 'commerce',
-		),
-		array(
-			'slug'  => 'community',
-			'label' => __( 'Community', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'community' ),
-			'group' => 'social',
-		),
-		array(
-			'slug'  => 'messages',
-			'label' => __( 'Messages', 'super-ninety-four' ),
-			'url'   => snf_get_bp_messages_url(),
-			'group' => 'social',
-		),
-		array(
-			'slug'  => 'profile',
-			'label' => __( 'Profile', 'super-ninety-four' ),
-			'url'   => snf_get_bp_profile_url(),
-			'group' => 'social',
-		),
-		array(
-			'slug'  => 'apply',
-			'label' => __( 'Apply', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'apply' ),
-			'group' => 'funnel',
 		),
 	);
 
@@ -358,33 +284,15 @@ function snf_get_dashboard_upcoming_gathering_listing_cards() {
  * @return array<int, array<string, mixed>>
  */
 function snf_get_dashboard_event_listings() {
-	$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-	$events_url = $shop_url ? add_query_arg( 'product_cat', 'events', $shop_url ) : home_url( '/shop/?product_cat=events' );
-	$services_url = $shop_url ? add_query_arg( 'product_cat', 'services', $shop_url ) : home_url( '/shop/?product_cat=services' );
-
-	// Prefer pretty category links when available.
-	$events_term = get_term_by( 'slug', 'events', 'product_cat' );
-	if ( $events_term && ! is_wp_error( $events_term ) ) {
-		$link = get_term_link( $events_term );
-		if ( ! is_wp_error( $link ) ) {
-			$events_url = $link;
-		}
-	}
-	$services_term = get_term_by( 'slug', 'services', 'product_cat' );
-	if ( $services_term && ! is_wp_error( $services_term ) ) {
-		$link = get_term_link( $services_term );
-		if ( ! is_wp_error( $link ) ) {
-			$services_url = $link;
-		}
+	$events_url = function_exists( 'snf_get_archive_retirement_destination' )
+		? snf_get_archive_retirement_destination( 'events' )
+		: snf_get_page_url( 'select-events-by-members' );
+	if ( ! $events_url ) {
+		$events_url = home_url( '/' );
 	}
 
 	$reciprocal_url = snf_get_page_url( 'find-other-reciprocal-programs' );
-	$gatherings_url = function_exists( 'snf_get_page_url' )
-		? snf_get_page_url( 'events' )
-		: home_url( '/events/' );
-	if ( ! $gatherings_url ) {
-		$gatherings_url = $events_url;
-	}
+	$gatherings_url = $events_url;
 
 	$listings = array(
 		array(
@@ -407,13 +315,6 @@ function snf_get_dashboard_event_listings() {
 			'url'   => $reciprocal_url,
 			'bp'    => 'friends',
 			'cards' => snf_get_dashboard_reciprocal_cards(),
-		),
-		array(
-			'id'    => 'services',
-			'title' => __( 'Services', 'super-ninety-four' ),
-			'url'   => $services_url,
-			'bp'    => 'activity',
-			'cards' => snf_get_dashboard_services_listing_cards(),
 		),
 	);
 

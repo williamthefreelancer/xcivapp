@@ -12,7 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $page_slug = get_post_field( 'post_name', get_queried_object_id() );
 $slug_map  = array(
-	'thank-you-city-club-private-party'           => 'the-city-club-private-party',
 	'thank-you-lifestyle-concierge-club-workshop' => 'the-lifestyle-concierge-club-workshop',
 );
 $product_slug = isset( $slug_map[ $page_slug ] ) ? $slug_map[ $page_slug ] : '';

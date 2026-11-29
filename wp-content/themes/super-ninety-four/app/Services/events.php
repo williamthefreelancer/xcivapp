@@ -49,7 +49,6 @@ function snf_get_member_select_event_slugs() {
 	return array_values(
 		array_unique(
 			array_merge(
-				// City Club Private Party is open admission (guest + member) — see snf_get_open_admission_event_slugs().
 				snf_get_invite_only_event_slugs(),
 				// Legacy CPT slugs kept for older deep links.
 				array( 'the-eight-hundred-plus-journeys' )
@@ -65,13 +64,6 @@ function snf_get_member_select_event_slugs() {
  */
 function snf_get_upcoming_gathering_event_catalog() {
 	return array(
-		'the-city-club-private-party'           => array(
-			'title'    => __( 'The City Club Private Party', 'super-ninety-four' ),
-			'price'    => '397',
-			'location' => __( 'City Clubs private circuit', 'super-ninety-four' ),
-			'when'     => __( 'Open admission City Clubs gathering', 'super-ninety-four' ),
-			'excerpt'  => __( 'Open admission City Clubs gathering — coach, credentials, and a closed room.', 'super-ninety-four' ),
-		),
 		'the-lifestyle-concierge-club-workshop' => array(
 			'title'    => __( 'The Lifestyle Concierge Club Workshop', 'super-ninety-four' ),
 			'price'    => '0',
@@ -344,35 +336,36 @@ function snf_get_retired_gathering_event_slugs() {
 	return array(
 		'the-badlands-bra-private-gathering',
 		'the-badlands-bra-party-bus-gathering',
+		'the-city-club-private-party',
 	);
 }
 
 /**
- * Hide retired gathering Woo products from the storefront (draft + hidden).
+ * Hard-delete retired gathering Woo products (and any twin event CPT).
  */
 function snf_retire_removed_gathering_event_products() {
-	if ( get_option( 'snf_retired_gathering_events_v2' ) ) {
+	if ( get_option( 'snf_retired_gathering_events_v4' ) ) {
 		return;
 	}
-	if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'wc_get_product' ) ) {
+	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
 
 	foreach ( snf_get_retired_gathering_event_slugs() as $slug ) {
-		$post = get_page_by_path( $slug, OBJECT, 'product' );
-		if ( ! $post instanceof WP_Post ) {
-			continue;
+		foreach ( array( 'product', 'event', 'page' ) as $post_type ) {
+			$post = get_page_by_path( $slug, OBJECT, $post_type );
+			if ( $post instanceof WP_Post ) {
+				wp_delete_post( (int) $post->ID, true );
+			}
 		}
-		$product = wc_get_product( (int) $post->ID );
-		if ( ! $product ) {
-			continue;
-		}
-		$product->set_status( 'draft' );
-		$product->set_catalog_visibility( 'hidden' );
-		$product->save();
 	}
 
-	update_option( 'snf_retired_gathering_events_v2', 1, false );
+	$thankyou = get_page_by_path( 'thank-you-city-club-private-party', OBJECT, 'page' );
+	if ( $thankyou instanceof WP_Post ) {
+		wp_delete_post( (int) $thankyou->ID, true );
+	}
+
+	update_option( 'snf_retired_gathering_events_v4', 1, false );
 }
 add_action( 'after_switch_theme', 'snf_retire_removed_gathering_event_products' );
 add_action( 'admin_init', 'snf_retire_removed_gathering_event_products', 34 );
@@ -463,8 +456,6 @@ function snf_get_public_select_event_catalog() {
  */
 function snf_get_event_membership_plan_map() {
 	return array(
-		// City Clubs gathering → City to City plan.
-		'the-city-club-private-party'           => array( 'city-to-city' ),
 		// Invite-only reciprocal immersions.
 		'the-township-adventures-event'         => array( 'regions-ne' ),
 		'the-eight-hundred-plus-journeys-event' => array( 'city-to-city' ),
@@ -862,12 +853,6 @@ function snf_get_event_brand_logo( $slug ) {
 			'height'  => 50,
 			'variant' => 'wordmark',
 		),
-		'the-city-club-private-party'           => array(
-			'file'    => 'female-body-icon-white.svg',
-			'width'   => 28,
-			'height'  => 42,
-			'variant' => 'icon',
-		),
 	);
 
 	if ( isset( $map[ $slug ] ) ) {
@@ -897,7 +882,6 @@ function snf_get_event_default_image_file( $slug ) {
 	$map = array(
 		'the-township-adventures-event'         => 'events/township-adventures-event.jpg',
 		'the-eight-hundred-plus-journeys-event' => 'events/eight-hundred-journeys-event.jpg',
-		'the-city-club-private-party'           => 'events/city-club-private-party.webp',
 		'the-lifestyle-concierge-club-workshop' => 'events/lcc-workshop.jpg',
 		// Public corridor routes — road / desk imagery matching plan clubs.
 		'harris-houston-to-wyoma-square'        => 'reciprocal/back-creek-hero.jpg',
@@ -943,7 +927,6 @@ function snf_get_event_default_price( $slug ) {
 		'the-township-adventures-event'         => '$97.00',
 		'the-eight-hundred-plus-journeys-event' => '$497.00',
 		'the-eight-hundred-plus-journeys'       => '$497.00',
-		'the-city-club-private-party'           => '$397.00',
 		'the-lifestyle-concierge-club-workshop' => '$97.00',
 		'harris-houston-to-wyoma-square'        => '$97.00',
 		'wyoma-square-to-harris-houston'        => '$97.00',
@@ -971,7 +954,6 @@ function snf_get_event_figma_node( $slug ) {
 	$map  = array(
 		'the-township-adventures-event'         => '2167:243',
 		'the-eight-hundred-plus-journeys-event' => '2167:214',
-		'the-city-club-private-party'           => '174:2',
 	);
 	if ( in_array( $slug, snf_get_public_select_event_slugs(), true ) ) {
 		return '2194:39';
@@ -999,10 +981,6 @@ function snf_get_event_default_description( $slug ) {
 		'the-eight-hundred-plus-journeys-event' => array(
 			'short' => __( 'Invite-only scenic city-to-city immersion along the SUPER NINETY FOUR journeys circuit.', 'super-ninety-four' ),
 			'long'  => __( 'Private invite-only route from Charlotte, NC to Salem, MA. Apply to attend, then complete desk confirmation for credentials and arrival notes.', 'super-ninety-four' ),
-		),
-		'the-city-club-private-party'           => array(
-			'short' => __( 'Private City Clubs gathering — coach, credentials, and a closed room.', 'super-ninety-four' ),
-			'long'  => __( 'Invite-only City Clubs private party on the SUPER NINETY FOUR circuit. Apply to attend, then complete desk confirmation for credentials and arrival notes.', 'super-ninety-four' ),
 		),
 		'harris-houston-to-wyoma-square'        => array(
 			'short' => __( 'Public immerse route from Harris Houston to Wyoma Square.', 'super-ninety-four' ),

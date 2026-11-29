@@ -121,75 +121,35 @@ function snf_get_site_pages() {
 			'title'    => 'Home',
 			'template' => 'home-page',
 		),
-		'inquiries' => array(
-			'title'    => 'Service Inquiries',
-			'template' => 'public-content',
-		),
-		'videos-audio' => array(
-			'title'    => 'Videos & Audio',
-			'template' => 'videos-audio',
-		),
-		'newsletter' => array(
-			'title'    => 'Newsletter',
-			'template' => 'newsletter',
-		),
-		'thank-you-newsletter' => array(
-			'title'    => 'Newsletter Thank You',
-			'template' => 'thank-you-newsletter',
-		),
-		'find-other-reciprocal-programs' => array(
-			'title'    => 'Find Other Reciprocal Programs',
-			'template' => 'reciprocal-hub',
-		),
-		'messages' => array(
-			'title'    => 'Messages',
-			'template' => 'messages',
-		),
-		'billing-details' => array(
-			'title'    => 'Billing Details',
-			'template' => 'billing-details',
-		),
-		'member-login' => array(
-			'title'    => 'Member Login',
-			'template' => 'member-login',
-		),
-		'apply' => array(
-			'title'    => 'Apply',
-			'template' => 'apply-hub',
-		),
-		'under-consideration' => array(
-			'title'    => 'Under Consideration',
-			'template' => 'under-consideration',
-		),
-		'select-events-by-members' => array(
-			'title'    => 'Select Events (Members)',
-			'template' => 'select-events',
-		),
-		'select-events-by-non-members' => array(
-			'title'    => 'Select Events (Non-Members)',
-			'template' => 'select-events',
-		),
-		'community' => array(
-			'title'    => 'Community',
-			'template' => 'community',
-		),
-		'privacy-policy' => array(
-			'title'    => 'Privacy Policy',
-			'template' => 'legal',
-		),
-		'terms-of-service' => array(
-			'title'    => 'Terms of Service',
-			'template' => 'legal',
-		),
-		'cookie-policy' => array(
-			'title'    => 'Cookie Policy',
-			'template' => 'legal',
-		),
 	);
 }
 
 function snf_get_obsolete_page_slugs() {
 	return array(
+		// Former curated site pages (home-only surface).
+		'inquiries',
+		'videos-audio',
+		'newsletter',
+		'thank-you-newsletter',
+		'find-other-reciprocal-programs',
+		'messages',
+		'billing-details',
+		'member-login',
+		'apply',
+		'under-consideration',
+		'select-events-by-members',
+		'select-events-by-non-members',
+		'community',
+		'privacy-policy',
+		'terms-of-service',
+		'cookie-policy',
+		// WooCommerce store pages.
+		'shop',
+		'cart',
+		'checkout',
+		'my-account',
+		'refund_returns',
+		// Legacy / obsolete.
 		'dashboard',
 		'select-events-members-non-members',
 		'select-events-non-members',
@@ -207,19 +167,22 @@ function snf_get_obsolete_page_slugs() {
 		'line-sitting-service',
 		'courier-service',
 		'commercial-janitor-cleaning',
+		'litter-pickup-service',
+		'professional-line-sitting-courier-service',
+		'janitorial-cleaning-service',
 		'event-by-admission',
 		'account-settings-for-profile',
-		// Dropped from one-pager marketing surface (events / reciprocal / inquiries kept).
 		'about',
 		'contact',
 		'expo',
-		// Legacy page copies of Woo products (products themselves are kept).
 		'the-township-adventures-event',
 		'the-badlands-bra-private-gathering',
 		'the-eight-hundred-plus-journeys-event',
 		'the-badlands-bra-party-bus-gathering',
 		'the-eight-hundred-plus-journeys',
 		'the-lifestyle-concierge-club-workshop',
+		'the-city-club-private-party',
+		'thank-you-city-club-private-party',
 		'the-clubs-at-back-creek',
 		'the-badlands-bra-club',
 		'the-clubs-at-wyoma-square',
@@ -243,34 +206,8 @@ function snf_get_page_url( $slug ) {
  * @return array<int, array{label:string,url:string}>
  */
 function snf_get_footer_legal_links() {
-	$links = array(
-		array(
-			'label' => __( 'Privacy Policy', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'privacy-policy' ),
-		),
-		array(
-			'label' => __( 'Terms of Service', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'terms-of-service' ),
-		),
-		array(
-			'label' => __( 'Cookie Policy', 'super-ninety-four' ),
-			'url'   => snf_get_page_url( 'cookie-policy' ),
-		),
-	);
-
-	$refund = get_page_by_path( 'refund_returns' );
-	if ( ! $refund && function_exists( 'wc_get_page_id' ) ) {
-		$refund_id = (int) wc_get_page_id( 'refund_returns' );
-		if ( $refund_id > 0 ) {
-			$refund = get_post( $refund_id );
-		}
-	}
-	if ( $refund ) {
-		$links[] = array(
-			'label' => __( 'Refund & Returns', 'super-ninety-four' ),
-			'url'   => get_permalink( $refund ),
-		);
-	}
+	// Home-only mode: legal pages are retired with the rest of the page set.
+	$links = array();
 
 	/**
 	 * Filter footer legal links.
@@ -403,6 +340,60 @@ function snf_delete_obsolete_site_pages() {
 	update_option( 'snf_obsolete_pages_cleaned', $fingerprint, false );
 }
 
+/**
+ * Hard-delete every page except Home (and the configured front page ID).
+ *
+ * @return int Number of pages deleted.
+ */
+function snf_delete_all_pages_except_home() {
+	if ( wp_installing() ) {
+		return 0;
+	}
+
+	$keep_ids = array();
+	$home     = get_page_by_path( 'home' );
+	if ( $home ) {
+		$keep_ids[] = (int) $home->ID;
+	}
+	$front_id = (int) get_option( 'page_on_front' );
+	if ( $front_id > 0 ) {
+		$keep_ids[] = $front_id;
+	}
+	$keep_ids = array_values( array_unique( array_filter( $keep_ids ) ) );
+
+	$pages = get_posts(
+		array(
+			'post_type'              => 'page',
+			'post_status'            => 'any',
+			'posts_per_page'         => -1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	$deleted = 0;
+	foreach ( $pages as $page_id ) {
+		$page_id = (int) $page_id;
+		if ( in_array( $page_id, $keep_ids, true ) ) {
+			continue;
+		}
+		$result = wp_delete_post( $page_id, true );
+		if ( $result ) {
+			++$deleted;
+		}
+	}
+
+	// Clear WooCommerce page option pointers that now point at missing pages.
+	foreach ( array( 'shop', 'cart', 'checkout', 'myaccount' ) as $key ) {
+		update_option( 'woocommerce_' . $key . '_page_id', 0 );
+	}
+	delete_option( 'wp_page_for_privacy_policy' );
+
+	return $deleted;
+}
+
 function snf_ensure_site_pages() {
 	$site_pages = snf_get_site_pages();
 
@@ -438,10 +429,13 @@ function snf_ensure_site_pages() {
 	}
 
 	snf_ensure_home_is_front_page();
-	snf_ensure_legal_page_content();
 
-	if ( function_exists( 'snf_wc_ensure_store_pages' ) ) {
-		snf_wc_ensure_store_pages();
+	// Home-only mode: purge every other page once per version stamp.
+	if ( get_option( 'snf_home_only_pages_v1' ) !== '1' ) {
+		snf_delete_all_pages_except_home();
+		delete_option( 'snf_obsolete_pages_cleaned' );
+		snf_delete_obsolete_site_pages();
+		update_option( 'snf_home_only_pages_v1', '1', false );
 	}
 }
 
@@ -601,7 +595,6 @@ function snf_get_dashboard_member_event_cards() {
 			array(
 				snf_get_dashboard_event_card_by_slug( 'the-township-adventures-event', 'township-adventures-event.jpg' ),
 				snf_get_dashboard_event_card_by_slug( 'the-eight-hundred-plus-journeys-event', 'eight-hundred-journeys-event.jpg' ),
-				snf_get_dashboard_event_card_by_slug( 'the-city-club-private-party', 'city-club-private-party.webp' ),
 			)
 		)
 	);
@@ -709,26 +702,7 @@ function snf_get_dashboard_reciprocal_cards() {
  * @return array<int, array<string, string>>
  */
 function snf_get_dashboard_service_inquiry_cards() {
-	$img_base = get_template_directory_uri() . '/assets/images/services/';
-	$url_for  = function_exists( 'snf_get_service_quote_product_url' )
-		? 'snf_get_service_quote_product_url'
-		: static function ( $slug ) {
-			return home_url( '/product/' . sanitize_title( (string) $slug ) . '/' );
-		};
-	$cards    = array(
-		array(
-			'title' => __( 'Litter Pickup Service', 'super-ninety-four' ),
-			'meta'  => __( 'Parking lots · Commercial grounds', 'super-ninety-four' ),
-			'url'   => call_user_func( $url_for, 'litter-pickup-service' ),
-			'image' => $img_base . 'litter-pickup-service-image-2.jpg',
-		),
-		array(
-			'title' => __( 'Professional Line Sitting & Courier Service', 'super-ninety-four' ),
-			'meta'  => __( 'Busy lines · Shopping runs · Handoffs', 'super-ninety-four' ),
-			'url'   => call_user_func( $url_for, 'professional-line-sitting-courier-service' ),
-			'image' => $img_base . 'lifestyle-service-image-1.jpg',
-		),
-	);
+	$cards = array();
 
 	/**
 	 * Filter service inquiry cards on the dashboard.
@@ -748,7 +722,7 @@ function snf_get_workshop_product_slug() {
 }
 
 /**
- * City Club Private Party product slug (Apply landing).
+ * Retired City Club Private Party product slug (kept for redirects).
  *
  * @return string
  */
@@ -764,7 +738,6 @@ function snf_get_city_club_private_party_slug() {
 function snf_get_workshop_landing_slugs() {
 	return array(
 		snf_get_workshop_product_slug(),
-		snf_get_city_club_private_party_slug(),
 	);
 }
 
@@ -783,26 +756,21 @@ function snf_get_workshop_landing_url() {
 }
 
 /**
- * City Club Private Party product URL.
+ * City Club Private Party product URL (retired — redirects to Apply).
  *
  * @return string
  */
 function snf_get_city_club_private_party_url() {
-	$product = get_page_by_path( snf_get_city_club_private_party_slug(), OBJECT, 'product' );
-	if ( $product instanceof WP_Post && 'publish' === $product->post_status ) {
-		return get_permalink( $product );
-	}
-
-	return home_url( '/product/' . snf_get_city_club_private_party_slug() . '/' );
+	return snf_get_apply_landing_url();
 }
 
 /**
- * Public Apply CTA URL — City Club Private Party workshop landing.
+ * Public Apply CTA URL — Lifestyle Concierge Club Workshop landing.
  *
  * @return string
  */
 function snf_get_apply_landing_url() {
-	return snf_get_city_club_private_party_url();
+	return snf_get_workshop_landing_url();
 }
 
 /**
@@ -837,7 +805,7 @@ add_action( 'admin_init', 'snf_delete_legacy_workshop_landing_posts', 30 );
  * WooCommerce products are never deleted.
  */
 function snf_delete_duplicate_event_and_inquiry_pages() {
-	if ( get_option( 'snf_duplicate_event_inquiry_cleaned_v3' ) ) {
+	if ( get_option( 'snf_duplicate_event_inquiry_cleaned_v4' ) ) {
 		return;
 	}
 
@@ -848,14 +816,23 @@ function snf_delete_duplicate_event_and_inquiry_pages() {
 		'the-badlands-bra-party-bus-gathering',
 		'the-eight-hundred-plus-journeys',
 		'the-lifestyle-concierge-club-workshop',
+		'the-city-club-private-party',
+		'thank-you-city-club-private-party',
 	);
 
-	// Only remove index/alias inquiry pages — canonical service landings are auto-created.
+	// Inquiry hubs + retired service aliases (Woo products deleted separately).
 	$inquiry_slugs = array(
 		'service-inquiries',
 		'parking-lot-commercial-grounds-cleaning',
 		'professional-line-sitting-service',
 		'commercial-janitorial-cleaning-consulting',
+		'litter-pickup-service',
+		'professional-line-sitting-courier-service',
+		'janitorial-cleaning-service',
+		'grounds-litter-pickup',
+		'line-sitting-service',
+		'courier-service',
+		'commercial-janitor-cleaning',
 	);
 
 	foreach ( $event_slugs as $slug ) {
@@ -876,7 +853,7 @@ function snf_delete_duplicate_event_and_inquiry_pages() {
 		}
 	}
 
-	update_option( 'snf_duplicate_event_inquiry_cleaned_v3', 1, false );
+	update_option( 'snf_duplicate_event_inquiry_cleaned_v4', 1, false );
 }
 add_action( 'after_switch_theme', 'snf_delete_duplicate_event_and_inquiry_pages' );
 add_action( 'admin_init', 'snf_delete_duplicate_event_and_inquiry_pages', 31 );
@@ -1314,8 +1291,7 @@ function snf_account_menu_items_from_location( $location ) {
  * @return array<int, array<string, mixed>>
  */
 function snf_account_menu_items_members_area() {
-	$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-	$items    = array(
+	$items = array(
 		array(
 			'type'        => 'search',
 			'label'       => __( 'Find other reciprocal programs', 'super-ninety-four' ),
@@ -1329,7 +1305,7 @@ function snf_account_menu_items_members_area() {
 			$slug  = isset( $nav['slug'] ) ? (string) $nav['slug'] : '';
 			$label = isset( $nav['label'] ) ? (string) $nav['label'] : '';
 			$url   = isset( $nav['url'] ) ? (string) $nav['url'] : '';
-			if ( '' === $label || '' === $url || 'apply' === $slug ) {
+			if ( '' === $label || '' === $url || 'apply' === $slug || 'listings' === $slug ) {
 				continue;
 			}
 
@@ -1343,10 +1319,6 @@ function snf_account_menu_items_members_area() {
 				$entry['icon'] = 'messages';
 			}
 
-			if ( 'listings' === $slug ) {
-				$entry['label'] = __( 'Search listings', 'super-ninety-four' );
-			}
-
 			$items[] = $entry;
 		}
 
@@ -1357,11 +1329,6 @@ function snf_account_menu_items_members_area() {
 		'type'  => 'link',
 		'label' => __( 'Dashboard', 'super-ninety-four' ),
 		'url'   => snf_get_dashboard_url(),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Search listings', 'super-ninety-four' ),
-		'url'   => $shop_url ? $shop_url : home_url( '/shop/' ),
 	);
 	$items[] = array(
 		'type'  => 'link',
@@ -1412,15 +1379,7 @@ function snf_is_gathering_landing_product( $post_id = null ) {
 
 	$post_id  = (int) $post->ID;
 	$template = (string) get_post_meta( $post_id, 'snf_event_template', true );
-	if ( in_array(
-		$template,
-		array(
-			'lifestyle-concierge-workshop',
-			'city-club-private-party-gathering',
-			'city-club-private-party-workshop', // legacy meta key
-		),
-		true
-	) ) {
+	if ( 'lifestyle-concierge-workshop' === $template ) {
 		return true;
 	}
 
@@ -1434,25 +1393,6 @@ function snf_is_gathering_landing_product( $post_id = null ) {
  * @return array{dir:string,part:string}
  */
 function snf_get_stepped_checkout_landing( $post_id = null ) {
-	$post = get_post( $post_id ? $post_id : get_the_ID() );
-	if ( ! $post ) {
-		return array(
-			'dir'  => 'workshop',
-			'part' => 'lifestyle-concierge',
-		);
-	}
-
-	$template = (string) get_post_meta( (int) $post->ID, 'snf_event_template', true );
-	$is_city  = in_array( $template, array( 'city-club-private-party-gathering', 'city-club-private-party-workshop' ), true )
-		|| snf_get_city_club_private_party_slug() === $post->post_name;
-
-	if ( $is_city ) {
-		return array(
-			'dir'  => 'gathering',
-			'part' => 'city-club-private-party',
-		);
-	}
-
 	return array(
 		'dir'  => 'workshop',
 		'part' => 'lifestyle-concierge',
@@ -1491,7 +1431,7 @@ function snf_is_lifestyle_concierge_workshop( $post_id = null ) {
 }
 
 /**
- * Redirect /apply/ to the City Club Private Party product landing.
+ * Redirect /apply/ to the public Apply landing (Lifestyle Concierge Workshop).
  */
 function snf_redirect_apply_to_city_club_party() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
@@ -1512,52 +1452,32 @@ function snf_redirect_apply_to_city_club_party() {
 add_action( 'template_redirect', 'snf_redirect_apply_to_city_club_party', 5 );
 
 /**
- * Ensure City Club Private Party product meta + $497 price.
+ * Redirect retired City Club Private Party product/event URLs to Apply.
  */
-function snf_ensure_city_club_private_party_product() {
-	if ( wp_installing() || ! class_exists( 'WooCommerce' ) ) {
+function snf_redirect_retired_city_club_private_party() {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
 
-	$version = '1.1.0-city-club-gathering-497';
-	if ( get_option( 'snf_city_club_private_party_version' ) === $version ) {
+	$request_path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
+	if ( ! $request_path ) {
 		return;
 	}
 
-	$post = get_page_by_path( snf_get_city_club_private_party_slug(), OBJECT, 'product' );
-	if ( ! $post instanceof WP_Post ) {
-		$product_id = wp_insert_post(
-			array(
-				'post_title'   => __( 'The City Club Private Party', 'super-ninety-four' ),
-				'post_name'    => snf_get_city_club_private_party_slug(),
-				'post_status'  => 'publish',
-				'post_type'    => 'product',
-				'post_content' => __( 'Private City Clubs social gathering — coach, credentials, and a closed room.', 'super-ninety-four' ),
-			),
-			true
-		);
-		if ( is_wp_error( $product_id ) || ! $product_id ) {
-			return;
+	$slug = snf_get_city_club_private_party_slug();
+	$patterns = array(
+		'#/(?:product|event|events)/' . preg_quote( $slug, '#' ) . '/?$#',
+		'#/' . preg_quote( $slug, '#' ) . '/?$#',
+	);
+
+	foreach ( $patterns as $pattern ) {
+		if ( preg_match( $pattern, $request_path ) ) {
+			wp_safe_redirect( snf_get_apply_landing_url(), 301 );
+			exit;
 		}
-	} else {
-		$product_id = (int) $post->ID;
 	}
-
-	update_post_meta( $product_id, 'snf_event_template', 'city-club-private-party-gathering' );
-	update_post_meta( $product_id, 'snf_event_price', '$497.00' );
-	update_post_meta( $product_id, '_regular_price', '497' );
-	update_post_meta( $product_id, '_price', '497' );
-	update_post_meta( $product_id, '_virtual', 'yes' );
-	update_post_meta( $product_id, '_sold_individually', 'no' );
-	wp_set_object_terms( $product_id, 'simple', 'product_type' );
-
-	if ( function_exists( 'wc_delete_product_transients' ) ) {
-		wc_delete_product_transients( $product_id );
-	}
-
-	update_option( 'snf_city_club_private_party_version', $version, false );
 }
-add_action( 'init', 'snf_ensure_city_club_private_party_product', 35 );
+add_action( 'template_redirect', 'snf_redirect_retired_city_club_private_party', 4 );
 
 /**
  * Read workshop / gathering contact + step-2 custom fields from the add-to-cart request.
@@ -1795,39 +1715,9 @@ function snf_search_text_matches( $haystack, $needle ) {
  */
 function snf_get_service_inquiry_search_results( $query = '' ) {
 	$results = array();
-	$query   = trim( (string) $query );
-
-	$slugs = array();
-	if ( function_exists( 'snf_get_service_quote' ) ) {
-		$slugs = array(
-			'litter-pickup-service',
-			'professional-line-sitting-courier-service',
-		);
-	}
-
-	if ( $query && $slugs ) {
-		foreach ( $slugs as $slug ) {
-			$quote = snf_get_service_quote( $slug );
-			if ( ! $quote ) {
-				continue;
-			}
-			$haystack = strtolower( $quote['title'] . ' ' . $quote['lede'] . ' ' . $slug );
-			if ( ! snf_search_text_matches( $haystack, $query ) ) {
-				continue;
-			}
-			$results[] = array(
-				'title' => $quote['title'],
-				'meta'  => $quote['lede'],
-				'url'   => function_exists( 'snf_get_service_quote_product_url' )
-					? snf_get_service_quote_product_url( $slug )
-					: home_url( '/product/' . $slug . '/' ),
-				'image' => $quote['image'],
-			);
-		}
-	}
 
 	/**
-	 * Filter service quote search results.
+	 * Filter service quote search results (services catalog retired from SN4 shop).
 	 *
 	 * @param array  $results Result rows.
 	 * @param string $query   Search query.
@@ -1849,9 +1739,6 @@ function snf_get_event_action_url( $post_id = null ) {
 	if ( function_exists( 'snf_is_open_admission_event' ) && snf_is_open_admission_event( $post_id ) ) {
 		if ( snf_is_lifestyle_concierge_workshop( $post_id ) ) {
 			return snf_get_workshop_landing_url();
-		}
-		if ( function_exists( 'snf_get_city_club_private_party_url' ) && snf_get_city_club_private_party_slug() === get_post_field( 'post_name', $post_id ) ) {
-			return snf_get_city_club_private_party_url();
 		}
 		return get_permalink( $post_id );
 	}

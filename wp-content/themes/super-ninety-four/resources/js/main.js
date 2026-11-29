@@ -38,7 +38,11 @@ async function boot() {
 
   const loaders = [];
 
-  if (window.snfMarketplace && document.querySelector('#snf-search-events')) {
+  if (
+    window.snfMarketplace &&
+    (document.querySelector('#snf-marketplace-chips') ||
+      document.querySelector('.snf-expo, .snf-archive'))
+  ) {
     loaders.push(
       import('./islands/marketplace.js').then((m) => m.initMarketplace())
     );

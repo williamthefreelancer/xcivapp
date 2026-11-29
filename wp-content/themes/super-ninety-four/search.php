@@ -1,19 +1,18 @@
 <?php
 /**
- * Native WordPress search — hand off to the events & services search engine.
+ * Native WordPress search — hand off to Select Events (archives retired).
  */
 $query = get_search_query();
-$events_url = get_post_type_archive_link( 'event' );
-if ( ! $events_url ) {
-	$events_url = home_url( '/events/' );
-}
+$dest  = function_exists( 'snf_get_archive_retirement_destination' )
+	? snf_get_archive_retirement_destination( 'events' )
+	: home_url( '/' );
 
 wp_safe_redirect(
 	add_query_arg(
 		array(
 			'q' => $query,
 		),
-		$events_url
+		$dest
 	)
 );
 exit;

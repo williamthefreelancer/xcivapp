@@ -133,7 +133,6 @@ function snf_get_expo_gathering_cards() {
 			array(
 				snf_get_dashboard_event_card_by_slug( 'the-township-adventures-event', 'township-adventures-event.jpg' ),
 				snf_get_dashboard_event_card_by_slug( 'the-eight-hundred-plus-journeys-event', 'eight-hundred-journeys-event.jpg' ),
-				snf_get_dashboard_event_card_by_slug( 'the-city-club-private-party', 'city-club-private-party.webp' ),
 			)
 		)
 	);
@@ -452,34 +451,7 @@ function snf_get_expo_curated_vendor_directory() {
  * @return array<int, array<string, mixed>>
  */
 function snf_get_expo_platform_professional_directory() {
-	$entries = array();
-	$slugs   = array(
-		'litter-pickup-service',
-		'professional-line-sitting-courier-service',
-	);
-
-	foreach ( $slugs as $slug ) {
-		$quote = function_exists( 'snf_get_service_quote' ) ? snf_get_service_quote( $slug ) : null;
-		if ( ! is_array( $quote ) || empty( $quote['title'] ) ) {
-			continue;
-		}
-		$entries[] = snf_normalize_expo_directory_entry(
-			array(
-				'id'       => 'pro-' . $slug,
-				'title'    => (string) $quote['title'],
-				'category' => __( 'Platform professional', 'super-ninety-four' ),
-				'city'     => __( 'Super Ninety Four', 'super-ninety-four' ),
-				'blurb'    => isset( $quote['card_description'] ) ? (string) $quote['card_description'] : (string) ( $quote['lede'] ?? '' ),
-				'image'    => isset( $quote['image'] ) ? (string) $quote['image'] : '',
-				'url'      => isset( $quote['cta_url'] ) ? (string) $quote['cta_url'] : snf_get_expo_register_track_url( 'professional', (string) $quote['title'] ),
-				'action'   => __( 'View listing', 'super-ninety-four' ),
-				'track'    => 'professionals',
-				'kind'     => 'professional',
-			)
-		);
-	}
-
-	return $entries;
+	return array();
 }
 
 /**
@@ -666,14 +638,10 @@ function snf_get_marketplace_taxonomy_facets( $audience = '', $surface = '' ) {
 	$cats = function_exists( 'snf_get_serp_product_categories' )
 		? snf_get_serp_product_categories()
 		: array(
-			'events'   => __( 'Events', 'super-ninety-four' ),
-			'services' => __( 'Services', 'super-ninety-four' ),
+			'events' => __( 'Events', 'super-ninety-four' ),
 		);
 
-	// Guests stay on open-admission events; services remain Apply-gated teasers.
-	if ( 'members' !== $audience ) {
-		unset( $cats['services'] );
-	}
+	unset( $cats['services'] );
 
 	$facets = array();
 	foreach ( $cats as $slug => $label ) {
