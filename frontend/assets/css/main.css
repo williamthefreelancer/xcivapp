@@ -686,19 +686,18 @@
   }
 
   /*
-   * Home hero statement: same type language as section titles, just larger.
-   * Even two-line stack — no brand .snf-display, no dual-size lead/focus.
+   * Home hero statement H1: display-scale type (same signal the brand line used).
    */
   .snf-hero__title--statement {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.08em;
-    width: min(100%, 42rem);
+    width: min(100%, 48rem);
     max-width: none;
-    font-size: var(--snf-title-hub);
-    letter-spacing: 0.015em;
-    line-height: 1.08;
+    font-size: var(--snf-title-display);
+    letter-spacing: 0.02em;
+    line-height: 0.92;
   }
 
   .snf-hero__title-lead,

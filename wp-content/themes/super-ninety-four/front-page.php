@@ -39,7 +39,7 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 <main class="snf-home" data-figma-ready="true">
 	<div id="top" class="snf-home-top-anchor" aria-hidden="true"></div>
 
-	<section class="snf-hero snf-hero--home" aria-label="<?php echo esc_attr( $brand_name ); ?>">
+	<section class="snf-hero snf-hero--home" aria-label="<?php echo esc_attr( $hero_title ); ?>">
 		<?php if ( $hero_image ) : ?>
 			<img
 				class="snf-hero__media"
@@ -53,12 +53,12 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 		<div class="snf-hero__veil" aria-hidden="true"></div>
 		<div class="snf-frame snf-hero__inner">
 			<?php if ( $hero_lead && $hero_focus ) : ?>
-				<h1 class="snf-hero__title snf-hero__title--statement">
+				<h1 class="snf-hero__title snf-hero__title--statement snf-display">
 					<span class="snf-hero__title-lead"><?php echo esc_html( $hero_lead ); ?></span>
 					<span class="snf-hero__title-focus"><?php echo esc_html( $hero_focus ); ?></span>
 				</h1>
 			<?php else : ?>
-				<h1 class="snf-hero__title snf-hero__title--statement"><?php echo esc_html( $hero_title ); ?></h1>
+				<h1 class="snf-hero__title snf-hero__title--statement snf-display"><?php echo esc_html( $hero_title ); ?></h1>
 			<?php endif; ?>
 
 			<?php if ( $hero_lede ) : ?>

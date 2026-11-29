@@ -54,7 +54,7 @@ const titleIsPrimary = computed(() => !showBrandLabel.value || !titleIsBrand.val
       <template v-if="!compact">
         <h1
           v-if="titleIsPrimary && hasStatementParts"
-          class="snf-hero__title snf-hero__title--statement"
+          class="snf-hero__title snf-hero__title--statement snf-display"
         >
           <span class="snf-hero__title-lead">{{ titleLead }}</span>
           <span class="snf-hero__title-focus">{{ titleFocus }}</span>
