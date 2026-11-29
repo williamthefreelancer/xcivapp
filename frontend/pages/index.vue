@@ -146,8 +146,6 @@ onMounted(() => {
       :image="hero?.image || heroImage"
       :primary-label="hero?.cta?.label || 'Apply'"
       :primary-to="hero?.cta?.path || '/apply'"
-      :secondary-label="hero?.secondary?.label || 'Confirm fit'"
-      :secondary-to="hero?.secondary?.path || '/#fit'"
     />
 
     <HomeSociety
@@ -180,8 +178,12 @@ onMounted(() => {
           <UiButton :to="closing.cta?.url || '/apply'">
             {{ closing.cta?.label || 'Apply for consideration' }}
           </UiButton>
-          <UiButton to="/#top" variant="outline" @click.prevent="scrollToSection('top')">
-            Back to top
+          <UiButton
+            :to="hero?.secondary?.path || '/#fit'"
+            variant="outline"
+            @click.prevent="scrollToSection('fit')"
+          >
+            {{ hero?.secondary?.label || 'Confirm fit' }}
           </UiButton>
         </div>
       </div>

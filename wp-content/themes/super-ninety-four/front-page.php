@@ -69,9 +69,6 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $cta_url ); ?>">
 					<?php echo esc_html( $cta_label ); ?>
 				</a>
-				<a class="snf-home-btn snf-home-btn--outline" href="<?php echo esc_url( $sec_url ); ?>">
-					<?php echo esc_html( $sec_label ); ?>
-				</a>
 			</div>
 		</div>
 	</section>
@@ -197,8 +194,8 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $closing_url ); ?>">
 					<?php echo esc_html( $closing_cta ); ?>
 				</a>
-				<a class="snf-home-btn snf-home-btn--outline" href="#top">
-					<?php esc_html_e( 'Back to top', 'super-ninety-four' ); ?>
+				<a class="snf-home-btn snf-home-btn--outline" href="<?php echo esc_url( $sec_url ); ?>">
+					<?php echo esc_html( $sec_label ); ?>
 				</a>
 			</div>
 		</div>
