@@ -7,6 +7,7 @@ get_header();
 $home       = function_exists( 'snf_get_home_content' ) ? snf_get_home_content() : array();
 $hero       = function_exists( 'snf_get_home_hero' ) ? snf_get_home_hero() : array();
 $society    = isset( $home['society'] ) ? $home['society'] : array();
+$help       = isset( $home['help'] ) ? $home['help'] : array();
 $audience   = isset( $home['audience'] ) ? $home['audience'] : array();
 $for        = isset( $audience['for'] ) ? $audience['for'] : array();
 $not_for    = isset( $audience['not_for'] ) ? $audience['not_for'] : array();
@@ -25,16 +26,11 @@ $hero_focus  = isset( $hero['titleFocus'] ) ? (string) $hero['titleFocus'] : '';
 $hero_lede   = isset( $hero['lede'] ) ? (string) $hero['lede'] : '';
 $hero_image  = isset( $hero['image'] ) ? (string) $hero['image'] : '';
 
-$apply_url = function_exists( 'snf_get_page_url' ) ? snf_get_page_url( 'apply' ) : home_url( '/apply/' );
-$cta_label = isset( $hero['cta']['label'] ) ? (string) $hero['cta']['label'] : __( 'Apply', 'super-ninety-four' );
-$cta_url   = isset( $hero['cta']['url'] ) ? snf_home_resolve_href( $hero['cta']['url'] ) : $apply_url;
-$sec_label = isset( $hero['secondary']['label'] ) ? (string) $hero['secondary']['label'] : __( 'Confirm fit', 'super-ninety-four' );
-$sec_url   = isset( $hero['secondary']['url'] ) ? snf_home_resolve_href( $hero['secondary']['url'] ) : '#fit';
+$admission_url   = 'https://xcivsocial.com';
+$admission_label = __( 'Start your admission', 'super-ninety-four' );
 
 $closing_title = isset( $closing['title'] ) ? (string) $closing['title'] : __( 'Clear the bar — or don’t', 'super-ninety-four' );
 $closing_lede  = isset( $closing['lede'] ) ? (string) $closing['lede'] : __( 'Apply if you’re already probable.', 'super-ninety-four' );
-$closing_cta   = isset( $closing['cta']['label'] ) ? (string) $closing['cta']['label'] : __( 'Apply for consideration', 'super-ninety-four' );
-$closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closing['cta']['url'] ) : $apply_url;
 ?>
 <main class="snf-home" data-figma-ready="true">
 	<div id="top" class="snf-home-top-anchor" aria-hidden="true"></div>
@@ -64,12 +60,6 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 			<?php if ( $hero_lede ) : ?>
 				<p class="snf-hero__lede"><?php echo esc_html( $hero_lede ); ?></p>
 			<?php endif; ?>
-
-			<div class="snf-hero__actions">
-				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $cta_url ); ?>">
-					<?php echo esc_html( $cta_label ); ?>
-				</a>
-			</div>
 		</div>
 	</section>
 
@@ -88,6 +78,55 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $help['cards'] ) && is_array( $help['cards'] ) ) : ?>
+		<section id="help" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-help-heading">
+			<header class="snf-home-section__header snf-home-section__header--center">
+				<h2 id="snf-home-help-heading" class="snf-home-section__title">
+					<?php echo esc_html( isset( $help['title'] ) ? $help['title'] : __( 'How Can Super Ninety Four Help You: XCIV Social', 'super-ninety-four' ) ); ?>
+				</h2>
+				<?php if ( ! empty( $help['lede'] ) ) : ?>
+					<p class="snf-home-section__lede"><?php echo esc_html( $help['lede'] ); ?></p>
+				<?php endif; ?>
+			</header>
+			<div class="snf-home-overlay-grid">
+				<?php foreach ( $help['cards'] as $card ) : ?>
+					<?php
+					$card_url   = isset( $card['url'] ) ? (string) $card['url'] : $admission_url;
+					$card_href  = function_exists( 'snf_home_resolve_href' ) ? snf_home_resolve_href( $card_url ) : $card_url;
+					$card_title = isset( $card['title'] ) ? (string) $card['title'] : '';
+					$card_body  = isset( $card['body'] ) ? (string) $card['body'] : ( isset( $card['meta'] ) ? (string) $card['meta'] : '' );
+					$card_cta   = isset( $card['cta'] ) ? (string) $card['cta'] : __( 'Open XCIV Social', 'super-ninety-four' );
+					$card_image = isset( $card['image'] ) ? (string) $card['image'] : '';
+					$is_external = (bool) preg_match( '#^https?://#i', $card_href );
+					?>
+					<a
+						class="snf-home-overlay-card"
+						href="<?php echo esc_url( $card_href ); ?>"
+						<?php echo $is_external ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>
+					>
+						<?php if ( $card_image ) : ?>
+							<img
+								class="snf-home-overlay-card__img"
+								src="<?php echo esc_url( $card_image ); ?>"
+								alt="<?php echo esc_attr( $card_title ); ?>"
+								loading="lazy"
+								decoding="async"
+							>
+						<?php endif; ?>
+						<span class="snf-home-overlay-card__veil" aria-hidden="true"></span>
+						<span class="snf-home-overlay-card__copy">
+							<span class="snf-home-overlay-card__title"><?php echo esc_html( $card_title ); ?></span>
+							<?php if ( $card_body ) : ?>
+								<span class="snf-home-overlay-card__body"><?php echo esc_html( $card_body ); ?></span>
+							<?php endif; ?>
+							<span class="snf-home-overlay-card__cta"><?php echo esc_html( $card_cta ); ?></span>
+						</span>
+					</a>
+				<?php endforeach; ?>
+			</div>
 		</section>
 	<?php endif; ?>
 
@@ -191,11 +230,8 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 				<?php echo esc_html( $closing_lede ); ?>
 			</p>
 			<div class="snf-home-closing__actions">
-				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $closing_url ); ?>">
-					<?php echo esc_html( $closing_cta ); ?>
-				</a>
-				<a class="snf-home-btn snf-home-btn--outline" href="<?php echo esc_url( $sec_url ); ?>">
-					<?php echo esc_html( $sec_label ); ?>
+				<a class="snf-home-btn snf-home-btn--primary" href="<?php echo esc_url( $admission_url ); ?>">
+					<?php echo esc_html( $admission_label ); ?>
 				</a>
 			</div>
 		</div>

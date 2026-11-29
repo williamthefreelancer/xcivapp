@@ -81,26 +81,35 @@ function snf_home_icon_svg( $name ) {
 }
 
 /**
- * Service help cards (legacy — not rendered on the tribe one-pager).
+ * XCIV Social help cards for the tribe one-pager (image overlay + CTA).
  *
  * @return array<int, array<string, mixed>>
  */
 function snf_get_home_help_cards() {
-	$workshop_img = function_exists( 'snf_get_event_default_image_url' )
-		? snf_get_event_default_image_url( 'the-lifestyle-concierge-club-workshop' )
-		: get_template_directory_uri() . '/assets/images/events/lcc-workshop.jpg';
-	$workshop_url = function_exists( 'snf_get_workshop_landing_url' )
-		? snf_get_workshop_landing_url()
-		: '/product/the-lifestyle-concierge-club-workshop';
+	$img_base   = get_template_directory_uri() . '/assets/images/events/';
+	$social_url = 'https://xcivsocial.com/';
 
 	$cards = array(
 		array(
-			'title' => __( 'The Lifestyle Concierge Club Workshop', 'super-ninety-four' ),
-			'meta'  => __( 'Open admission · Circuit operators', 'super-ninety-four' ),
-			'body'  => __( 'Open admission workshop desk for circuit operators and advisors. For new guests and members.', 'super-ninety-four' ),
-			'url'   => $workshop_url,
-			'image' => $workshop_img,
-			'cta'   => __( 'Reserve seat', 'super-ninety-four' ),
+			'title' => __( 'Theme parties', 'super-ninety-four' ),
+			'body'  => __( 'Host with rooms that already match.', 'super-ninety-four' ),
+			'url'   => $social_url,
+			'image' => $img_base . 'city-club-private-party.webp',
+			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
+		),
+		array(
+			'title' => __( 'Road trips', 'super-ninety-four' ),
+			'body'  => __( 'City to city. Coach, not chaos.', 'super-ninety-four' ),
+			'url'   => $social_url,
+			'image' => $img_base . 'eight-hundred-journeys-event.webp',
+			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
+		),
+		array(
+			'title' => __( 'Exhibit & vendor', 'super-ninety-four' ),
+			'body'  => __( 'Sell to interest you already know.', 'super-ninety-four' ),
+			'url'   => $social_url,
+			'image' => $img_base . 'township-adventures-event.webp',
+			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
 		),
 	);
 
@@ -253,6 +262,11 @@ function snf_get_home_content() {
 				__( 'Theme parties with matched rooms.', 'super-ninety-four' ),
 				__( 'Road trips and vendor access you already know.', 'super-ninety-four' ),
 			),
+		),
+		'help' => array(
+			'title' => __( 'How Can Super Ninety Four Help You: XCIV Social', 'super-ninety-four' ),
+			'lede'  => __( 'Admission, rooms, and circuit access through XCIV Social.', 'super-ninety-four' ),
+			'cards' => snf_get_home_help_cards(),
 		),
 		'audience' => array(
 			'for'     => array(

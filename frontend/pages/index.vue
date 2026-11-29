@@ -20,6 +20,18 @@ type HomePayload = {
       lede?: string
       points?: string[]
     }
+    help?: {
+      title: string
+      lede?: string
+      cards: Array<{
+        title: string
+        meta?: string
+        body?: string
+        url?: string
+        image?: string
+        cta?: string
+      }>
+    }
     audience?: {
       for?: { title: string; cards: Array<{ title: string; body: string }> }
       not_for?: { title: string; cards: Array<{ title: string; body: string }> }
@@ -45,6 +57,14 @@ const content = computed(() => data.value?.content)
 
 const heroImage = '/images/events/home-hero.webp'
 
+const helpImages = {
+  parties: '/images/events/city-club-private-party.webp',
+  trips: '/images/events/eight-hundred-journeys-event.webp',
+  vendor: '/images/events/township-adventures-event.webp',
+} as const
+
+const socialUrl = 'https://xcivsocial.com/'
+
 const fallbackSociety = {
   title: 'Society as a Service',
   lede: 'Private tribe for firms that already host.',
@@ -53,6 +73,51 @@ const fallbackSociety = {
     'Theme parties with matched rooms.',
     'Road trips and vendor access you already know.',
   ],
+}
+
+const fallbackHelp = {
+  title: 'How Can Super Ninety Four Help You: XCIV Social',
+  lede: 'Admission, rooms, and circuit access through XCIV Social.',
+  cards: [
+    {
+      title: 'Theme parties',
+      body: 'Host with rooms that already match.',
+      url: socialUrl,
+      image: helpImages.parties,
+      cta: 'Open XCIV Social',
+    },
+    {
+      title: 'Road trips',
+      body: 'City to city. Coach, not chaos.',
+      url: socialUrl,
+      image: helpImages.trips,
+      cta: 'Open XCIV Social',
+    },
+    {
+      title: 'Exhibit & vendor',
+      body: 'Sell to interest you already know.',
+      url: socialUrl,
+      image: helpImages.vendor,
+      cta: 'Open XCIV Social',
+    },
+  ],
+}
+
+function withHelpImages(
+  cards: Array<{ title: string; meta?: string; body?: string; url?: string; image?: string; cta?: string }>,
+) {
+  return cards.map((card, i) => {
+    const byOrder = [helpImages.parties, helpImages.trips, helpImages.vendor][i]
+    const title = (card.title || '').toLowerCase()
+    const byTitle = title.includes('party') || title.includes('theme')
+      ? helpImages.parties
+      : title.includes('road') || title.includes('trip')
+        ? helpImages.trips
+        : title.includes('vendor') || title.includes('exhibit')
+          ? helpImages.vendor
+          : byOrder
+    return { ...card, image: byTitle || card.image }
+  })
 }
 
 const fallbackAudience = {
@@ -94,6 +159,13 @@ const fallbackClosing = {
 }
 
 const society = computed(() => content.value?.society || fallbackSociety)
+const help = computed(() => {
+  const source = content.value?.help || fallbackHelp
+  return {
+    ...source,
+    cards: withHelpImages(source.cards?.length ? source.cards : fallbackHelp.cards),
+  }
+})
 const audienceFor = computed(() => content.value?.audience?.for || fallbackAudience.for)
 const audienceNotFor = computed(() => content.value?.audience?.not_for || fallbackAudience.not_for)
 const newsletter = computed(() => content.value?.newsletter || fallbackNewsletter)
@@ -107,7 +179,7 @@ useSeoMeta({
 })
 
 const route = useRoute()
-const sectionIds = ['society', 'fit', 'newsletter'] as const
+const sectionIds = ['society', 'help', 'fit', 'newsletter'] as const
 
 function scrollToSection(id: string) {
   if (!import.meta.client) return
@@ -144,14 +216,19 @@ onMounted(() => {
       :title-focus="hero?.titleFocus || 'often affluent principals'"
       :lede="hero?.lede || 'Inside the company circuit only.'"
       :image="hero?.image || heroImage"
-      :primary-label="hero?.cta?.label || 'Apply'"
-      :primary-to="hero?.cta?.path || '/apply'"
     />
 
     <HomeSociety
       :title="society.title"
       :lede="society.lede"
       :points="society.points"
+    />
+
+    <HomeHelpOverlay
+      :title="help.title"
+      :lede="help.lede"
+      :cards="help.cards"
+      cta-fallback="Open XCIV Social"
     />
 
     <HomeAudience
@@ -175,15 +252,8 @@ onMounted(() => {
           {{ closing.lede }}
         </p>
         <div class="snf-home-closing__actions">
-          <UiButton :to="closing.cta?.url || '/apply'">
-            {{ closing.cta?.label || 'Apply for consideration' }}
-          </UiButton>
-          <UiButton
-            :to="hero?.secondary?.path || '/#fit'"
-            variant="outline"
-            @click.prevent="scrollToSection('fit')"
-          >
-            {{ hero?.secondary?.label || 'Confirm fit' }}
+          <UiButton href="https://xcivsocial.com">
+            Start your admission
           </UiButton>
         </div>
       </div>
