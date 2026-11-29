@@ -1110,12 +1110,6 @@ function snf_primary_menu_items() {
 	$home = trailingslashit( home_url( '/' ) );
 	$is_front = is_front_page();
 
-	$apply_url = function_exists( 'snf_get_apply_landing_url' )
-		? snf_get_apply_landing_url()
-		: snf_get_page_url( 'apply' );
-	$on_apply  = is_page( 'apply' )
-		|| ( function_exists( 'is_product' ) && is_product() && function_exists( 'snf_get_city_club_private_party_slug' ) && is_singular( 'product' ) && snf_get_city_club_private_party_slug() === get_post_field( 'post_name' ) );
-
 	$items = array(
 		array(
 			'type'    => 'link',
@@ -1128,12 +1122,6 @@ function snf_primary_menu_items() {
 			'label'   => __( 'Fit', 'super-ninety-four' ),
 			'url'     => $home . '#fit',
 			'current' => false,
-		),
-		array(
-			'type'    => 'link',
-			'label'   => __( 'Apply', 'super-ninety-four' ),
-			'url'     => $apply_url,
-			'current' => $on_apply,
 		),
 	);
 

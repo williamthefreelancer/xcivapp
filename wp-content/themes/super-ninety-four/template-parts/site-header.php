@@ -112,11 +112,9 @@ $snf_logged_in     = is_user_logged_in();
 			<div class="snf-header__meta">
 				<a class="snf-header__phone" href="tel:9804619980">980-461-9980</a>
 			</div>
-			<?php if ( ! $snf_logged_in ) : ?>
-				<a class="snf-header__apply" href="<?php echo esc_url( function_exists( 'snf_get_apply_landing_url' ) ? snf_get_apply_landing_url() : snf_get_page_url( 'apply' ) ); ?>">
-					<?php esc_html_e( 'Apply', 'super-ninety-four' ); ?>
-				</a>
-			<?php endif; ?>
+			<a class="snf-header__apply" href="<?php echo esc_url( function_exists( 'snf_get_apply_landing_url' ) ? snf_get_apply_landing_url() : snf_get_page_url( 'apply' ) ); ?>">
+				<?php esc_html_e( 'Start your admission', 'super-ninety-four' ); ?>
+			</a>
 		</div>
 	</div>
 </header>

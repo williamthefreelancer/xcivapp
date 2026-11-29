@@ -61,7 +61,7 @@ function isCurrent(path: string) {
       <div class="snf-site-header__actions">
         <UiButton to="/cart" variant="ghost" size="sm" class="snf-site-header__util">Cart</UiButton>
         <UiButton v-if="!me" to="/login" size="sm" class="snf-site-header__util">Login</UiButton>
-        <UiButton to="/apply" variant="outline" size="sm" class="snf-site-header__apply">Apply</UiButton>
+        <UiButton to="/apply" variant="outline" size="sm" class="snf-site-header__apply">Start your admission</UiButton>
         <button
           type="button"
           class="snf-site-header__menu"
