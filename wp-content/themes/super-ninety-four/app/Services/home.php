@@ -45,7 +45,7 @@ function snf_get_home_hero() {
 	$brand = __( 'SUPER NINETY FOUR', 'super-ninety-four' );
 	$hero  = array(
 		'brand'      => $brand,
-		'showBrand'  => true,
+		'showBrand'  => false,
 		'title'      => __( 'For highly probable, often affluent principals', 'super-ninety-four' ),
 		'titleLead'  => __( 'For highly probable,', 'super-ninety-four' ),
 		'titleFocus' => __( 'often affluent principals', 'super-ninety-four' ),

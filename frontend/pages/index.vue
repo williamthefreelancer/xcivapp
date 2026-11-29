@@ -141,7 +141,7 @@ onMounted(() => {
     <div id="top" class="snf-home-top-anchor" aria-hidden="true" />
     <SiteHero
       :brand="brandName"
-      :show-brand="hero?.showBrand !== false"
+      :show-brand="hero?.showBrand === true"
       :title="hero?.title || 'For highly probable, often affluent principals'"
       :title-lead="hero?.titleLead || 'For highly probable,'"
       :title-focus="hero?.titleFocus || 'often affluent principals'"
