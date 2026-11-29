@@ -24,11 +24,7 @@ const fallbackMenus: SiteMenus = {
     { title: 'Shop', path: '/shop' },
     { title: 'Apply', path: '/apply' },
   ],
-  account: [
-    { title: 'Dashboard', path: '/app' },
-    { title: 'Community', path: '/community' },
-    { title: 'Messages', path: '/messages' },
-  ],
+  account: [],
 }
 
 export function useSiteMenus() {

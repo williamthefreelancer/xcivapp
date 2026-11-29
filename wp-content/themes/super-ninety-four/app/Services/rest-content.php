@@ -536,15 +536,7 @@ function snf_rest_content_menus() {
 		snf_rest_menu_item( __( 'Apply', 'super-ninety-four' ), '/apply' ),
 	);
 
-	$account = array(
-		snf_rest_menu_item( __( 'Dashboard', 'super-ninety-four' ), '/app' ),
-		snf_rest_menu_item( __( 'Community', 'super-ninety-four' ), '/community' ),
-		snf_rest_menu_item( __( 'Messages', 'super-ninety-four' ), '/messages' ),
-		snf_rest_menu_item( __( 'Membership', 'super-ninety-four' ), '/app/membership' ),
-		snf_rest_menu_item( __( 'Tickets', 'super-ninety-four' ), '/app/tickets' ),
-		snf_rest_menu_item( __( 'Orders', 'super-ninety-four' ), '/app/orders' ),
-		snf_rest_menu_item( __( 'Profile', 'super-ninety-four' ), '/app/account' ),
-	);
+	$account = array();
 
 	return rest_ensure_response(
 		array(
