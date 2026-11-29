@@ -63,24 +63,6 @@ $closing_lede  = isset( $closing['lede'] ) ? (string) $closing['lede'] : __( 'Ap
 		</div>
 	</section>
 
-	<?php if ( $society ) : ?>
-		<section id="society" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-society-heading">
-			<header class="snf-home-section__header snf-home-section__header--center">
-				<h2 id="snf-home-society-heading" class="snf-home-section__title"><?php echo esc_html( $society['title'] ); ?></h2>
-				<?php if ( ! empty( $society['lede'] ) ) : ?>
-					<p class="snf-home-section__lede"><?php echo esc_html( $society['lede'] ); ?></p>
-				<?php endif; ?>
-			</header>
-			<?php if ( ! empty( $society['points'] ) && is_array( $society['points'] ) ) : ?>
-				<ul class="snf-home-society__points">
-					<?php foreach ( $society['points'] as $point ) : ?>
-						<li class="snf-home-society__point"><?php echo esc_html( $point ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			<?php endif; ?>
-		</section>
-	<?php endif; ?>
-
 	<?php if ( ! empty( $help['cards'] ) && is_array( $help['cards'] ) ) : ?>
 		<section id="help" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-help-heading">
 			<header class="snf-home-section__header snf-home-section__header--center">
@@ -127,6 +109,24 @@ $closing_lede  = isset( $closing['lede'] ) ? (string) $closing['lede'] : __( 'Ap
 					</a>
 				<?php endforeach; ?>
 			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $society ) : ?>
+		<section id="society" class="snf-section snf-frame snf-home-reveal" aria-labelledby="snf-home-society-heading">
+			<header class="snf-home-section__header snf-home-section__header--center">
+				<h2 id="snf-home-society-heading" class="snf-home-section__title"><?php echo esc_html( $society['title'] ); ?></h2>
+				<?php if ( ! empty( $society['lede'] ) ) : ?>
+					<p class="snf-home-section__lede"><?php echo esc_html( $society['lede'] ); ?></p>
+				<?php endif; ?>
+			</header>
+			<?php if ( ! empty( $society['points'] ) && is_array( $society['points'] ) ) : ?>
+				<ul class="snf-home-society__points">
+					<?php foreach ( $society['points'] as $point ) : ?>
+						<li class="snf-home-society__point"><?php echo esc_html( $point ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 		</section>
 	<?php endif; ?>
 

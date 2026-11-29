@@ -8,4 +8,4 @@
 
 ## Nav (2026-11-29)
 
-Primary header now matches home sections: Society → Help → Fit → Newsletter (`/#society`, `/#help`, `/#fit`, `/#newsletter`). Blueprint version bumped to `2.41.0-home-help-newsletter-nav` so `snf_ensure_theme_menus()` resyncs WP menu terms on next init.
+Primary header / page order: Help → Society → Fit → Newsletter (`/#help`, `/#society`, `/#fit`, `/#newsletter`). Blueprint version `2.42.0-help-before-society`.

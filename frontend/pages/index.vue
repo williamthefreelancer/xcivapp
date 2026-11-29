@@ -149,7 +149,7 @@ useSeoMeta({
 })
 
 const route = useRoute()
-const sectionIds = ['society', 'help', 'fit', 'newsletter'] as const
+const sectionIds = ['help', 'society', 'fit', 'newsletter'] as const
 
 function scrollToSection(id: string) {
   if (!import.meta.client) return
@@ -188,17 +188,17 @@ onMounted(() => {
       :image="hero?.image || heroImage"
     />
 
-    <HomeSociety
-      :title="society.title"
-      :lede="society.lede"
-      :points="society.points"
-    />
-
     <HomeHelpOverlay
       :title="help.title"
       :lede="help.lede"
       :cards="help.cards"
       cta-fallback="Open XCIV Social"
+    />
+
+    <HomeSociety
+      :title="society.title"
+      :lede="society.lede"
+      :points="society.points"
     />
 
     <HomeAudience

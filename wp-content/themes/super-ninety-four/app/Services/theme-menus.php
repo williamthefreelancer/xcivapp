@@ -23,12 +23,12 @@ function snf_get_theme_menu_blueprints() {
 	// Home-only site: keep nav anchors on the front page.
 	$primary = array(
 		array(
-			'title' => __( 'Society', 'super-ninety-four' ),
-			'url'   => $home . '#society',
-		),
-		array(
 			'title' => __( 'Help', 'super-ninety-four' ),
 			'url'   => $home . '#help',
+		),
+		array(
+			'title' => __( 'Society', 'super-ninety-four' ),
+			'url'   => $home . '#society',
 		),
 		array(
 			'title' => __( 'Fit', 'super-ninety-four' ),
@@ -104,7 +104,7 @@ function snf_ensure_theme_menus() {
 	}
 
 	$force   = (bool) get_option( 'snf_theme_menus_force_resync' );
-	$version = '2.41.0-home-help-newsletter-nav';
+	$version = '2.42.0-help-before-society';
 	if ( ! $force && get_option( 'snf_theme_menus_version' ) === $version ) {
 		return;
 	}

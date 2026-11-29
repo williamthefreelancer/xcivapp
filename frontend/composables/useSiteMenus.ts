@@ -13,8 +13,8 @@ export type SiteMenus = {
 const fallbackMenus: SiteMenus = {
   brand: { name: 'SUPER NINETY FOUR', path: '/' },
   primary: [
-    { title: 'Society', path: '/#society' },
     { title: 'Help', path: '/#help' },
+    { title: 'Society', path: '/#society' },
     { title: 'Fit', path: '/#fit' },
     { title: 'Newsletter', path: '/#newsletter' },
   ],
