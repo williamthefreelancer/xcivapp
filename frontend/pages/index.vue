@@ -9,7 +9,6 @@ type HomePayload = {
       titleLead?: string
       titleFocus?: string
       lede?: string
-      showBrand?: boolean
       image?: string
       cta?: { label?: string; path?: string }
       secondary?: { label?: string; path?: string }
@@ -43,7 +42,6 @@ const { data } = await useAsyncData('home', () => api<HomePayload>('snf/v1/conte
 
 const hero = computed(() => data.value?.brand?.hero)
 const content = computed(() => data.value?.content)
-const brandName = computed(() => data.value?.brand?.name || 'SUPER NINETY FOUR')
 
 const heroImage = '/images/events/home-hero.webp'
 
@@ -140,8 +138,7 @@ onMounted(() => {
   <div>
     <div id="top" class="snf-home-top-anchor" aria-hidden="true" />
     <SiteHero
-      :brand="brandName"
-      :show-brand="hero?.showBrand === true"
+      :show-brand="false"
       :title="hero?.title || 'For highly probable, often affluent principals'"
       :title-lead="hero?.titleLead || 'For highly probable,'"
       :title-focus="hero?.titleFocus || 'often affluent principals'"

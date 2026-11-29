@@ -27,9 +27,12 @@ const titleIsBrand = computed(() => {
   if (!brandLabel.value || !titleText.value) return false
   return brandLabel.value.toLowerCase() === titleText.value.toLowerCase()
 })
-const showBrandLabel = computed(() => props.showBrand && !!brandLabel.value)
-const titleIsPrimary = computed(() => !showBrandLabel.value || !titleIsBrand.value)
 const hasStatementParts = computed(() => !!(titleLead.value && titleFocus.value))
+/** Statement heroes never show the brand display line (avoids competing H1). */
+const showBrandLabel = computed(
+  () => props.showBrand && !!brandLabel.value && !hasStatementParts.value,
+)
+const titleIsPrimary = computed(() => !showBrandLabel.value || !titleIsBrand.value)
 </script>
 
 <template>
@@ -49,9 +52,6 @@ const hasStatementParts = computed(() => !!(titleLead.value && titleFocus.value)
     <div class="snf-hero__veil" aria-hidden="true" />
     <div class="snf-frame snf-hero__inner">
       <template v-if="!compact">
-        <p v-if="showBrandLabel" class="snf-hero__brand snf-display">
-          {{ brandLabel }}
-        </p>
         <h1
           v-if="titleIsPrimary && hasStatementParts"
           class="snf-hero__title snf-hero__title--statement"
@@ -59,14 +59,19 @@ const hasStatementParts = computed(() => !!(titleLead.value && titleFocus.value)
           <span class="snf-hero__title-lead">{{ titleLead }}</span>
           <span class="snf-hero__title-focus">{{ titleFocus }}</span>
         </h1>
-        <h1
-          v-else-if="titleIsPrimary"
-          class="snf-hero__title"
-          :class="{ 'snf-hero__title--statement': !showBrandLabel }"
-        >
-          {{ titleText }}
-        </h1>
-        <h1 v-else class="sr-only">{{ titleText }}</h1>
+        <template v-else>
+          <p v-if="showBrandLabel" class="snf-hero__brand snf-display">
+            {{ brandLabel }}
+          </p>
+          <h1
+            v-if="titleIsPrimary"
+            class="snf-hero__title"
+            :class="{ 'snf-hero__title--statement': !showBrandLabel }"
+          >
+            {{ titleText }}
+          </h1>
+          <h1 v-else class="sr-only">{{ titleText }}</h1>
+        </template>
         <p v-if="lede" class="snf-hero__lede">{{ lede }}</p>
       </template>
 

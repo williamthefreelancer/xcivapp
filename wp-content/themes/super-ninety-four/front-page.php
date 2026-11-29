@@ -24,10 +24,6 @@ $hero_lead   = isset( $hero['titleLead'] ) ? (string) $hero['titleLead'] : '';
 $hero_focus  = isset( $hero['titleFocus'] ) ? (string) $hero['titleFocus'] : '';
 $hero_lede   = isset( $hero['lede'] ) ? (string) $hero['lede'] : '';
 $hero_image  = isset( $hero['image'] ) ? (string) $hero['image'] : '';
-$show_brand  = ! empty( $hero['showBrand'] );
-/* Brand is the hero signal; hide a duplicate title when it matches the brand. */
-$title_is_brand = ( '' !== $brand_name && 0 === strcasecmp( trim( $brand_name ), trim( $hero_title ) ) );
-$title_is_primary = ( ! $title_is_brand || ! $show_brand );
 
 $apply_url = function_exists( 'snf_get_page_url' ) ? snf_get_page_url( 'apply' ) : home_url( '/apply/' );
 $cta_label = isset( $hero['cta']['label'] ) ? (string) $hero['cta']['label'] : __( 'Apply', 'super-ninety-four' );
@@ -56,21 +52,13 @@ $closing_url   = isset( $closing['cta']['url'] ) ? snf_home_resolve_href( $closi
 		<?php endif; ?>
 		<div class="snf-hero__veil" aria-hidden="true"></div>
 		<div class="snf-frame snf-hero__inner">
-			<?php if ( $show_brand && $brand_name ) : ?>
-				<p class="snf-hero__brand snf-display"><?php echo esc_html( $brand_name ); ?></p>
-			<?php endif; ?>
-
-			<?php if ( $title_is_primary ) : ?>
-				<?php if ( $hero_lead && $hero_focus ) : ?>
-					<h1 class="snf-hero__title snf-hero__title--statement">
-						<span class="snf-hero__title-lead"><?php echo esc_html( $hero_lead ); ?></span>
-						<span class="snf-hero__title-focus"><?php echo esc_html( $hero_focus ); ?></span>
-					</h1>
-				<?php else : ?>
-					<h1 class="snf-hero__title snf-hero__title--statement"><?php echo esc_html( $hero_title ); ?></h1>
-				<?php endif; ?>
+			<?php if ( $hero_lead && $hero_focus ) : ?>
+				<h1 class="snf-hero__title snf-hero__title--statement">
+					<span class="snf-hero__title-lead"><?php echo esc_html( $hero_lead ); ?></span>
+					<span class="snf-hero__title-focus"><?php echo esc_html( $hero_focus ); ?></span>
+				</h1>
 			<?php else : ?>
-				<h1 class="screen-reader-text"><?php echo esc_html( $hero_title ); ?></h1>
+				<h1 class="snf-hero__title snf-hero__title--statement"><?php echo esc_html( $hero_title ); ?></h1>
 			<?php endif; ?>
 
 			<?php if ( $hero_lede ) : ?>
