@@ -14,7 +14,9 @@ const fallbackMenus: SiteMenus = {
   brand: { name: 'SUPER NINETY FOUR', path: '/' },
   primary: [
     { title: 'Society', path: '/#society' },
+    { title: 'Help', path: '/#help' },
     { title: 'Fit', path: '/#fit' },
+    { title: 'Newsletter', path: '/#newsletter' },
   ],
   footer: [
     { title: 'Privacy Policy', path: '/legal/privacy-policy' },

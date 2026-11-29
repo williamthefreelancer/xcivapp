@@ -1119,8 +1119,20 @@ function snf_primary_menu_items() {
 		),
 		array(
 			'type'    => 'link',
+			'label'   => __( 'Help', 'super-ninety-four' ),
+			'url'     => $home . '#help',
+			'current' => false,
+		),
+		array(
+			'type'    => 'link',
 			'label'   => __( 'Fit', 'super-ninety-four' ),
 			'url'     => $home . '#fit',
+			'current' => false,
+		),
+		array(
+			'type'    => 'link',
+			'label'   => __( 'Newsletter', 'super-ninety-four' ),
+			'url'     => $home . '#newsletter',
 			'current' => false,
 		),
 	);

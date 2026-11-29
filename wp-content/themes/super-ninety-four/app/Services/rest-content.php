@@ -523,7 +523,9 @@ function snf_rest_menu_item( $title, $path ) {
 function snf_rest_content_menus() {
 	$primary = array(
 		snf_rest_menu_item( __( 'Society', 'super-ninety-four' ), '/#society' ),
+		snf_rest_menu_item( __( 'Help', 'super-ninety-four' ), '/#help' ),
 		snf_rest_menu_item( __( 'Fit', 'super-ninety-four' ), '/#fit' ),
+		snf_rest_menu_item( __( 'Newsletter', 'super-ninety-four' ), '/#newsletter' ),
 	);
 
 	$footer = array(

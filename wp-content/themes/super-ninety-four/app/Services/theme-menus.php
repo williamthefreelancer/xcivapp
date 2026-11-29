@@ -27,8 +27,16 @@ function snf_get_theme_menu_blueprints() {
 			'url'   => $home . '#society',
 		),
 		array(
+			'title' => __( 'Help', 'super-ninety-four' ),
+			'url'   => $home . '#help',
+		),
+		array(
 			'title' => __( 'Fit', 'super-ninety-four' ),
 			'url'   => $home . '#fit',
+		),
+		array(
+			'title' => __( 'Newsletter', 'super-ninety-four' ),
+			'url'   => $home . '#newsletter',
 		),
 	);
 
@@ -96,7 +104,7 @@ function snf_ensure_theme_menus() {
 	}
 
 	$force   = (bool) get_option( 'snf_theme_menus_force_resync' );
-	$version = '2.40.0-home-only-pages';
+	$version = '2.41.0-home-help-newsletter-nav';
 	if ( ! $force && get_option( 'snf_theme_menus_version' ) === $version ) {
 		return;
 	}
