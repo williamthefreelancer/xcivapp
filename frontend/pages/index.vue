@@ -57,12 +57,7 @@ const content = computed(() => data.value?.content)
 
 const heroImage = '/images/events/home-hero.webp'
 
-const helpImages = {
-  parties: '/images/events/city-club-private-party.webp',
-  trips: '/images/events/eight-hundred-journeys-event.webp',
-  vendor: '/images/events/township-adventures-event.webp',
-} as const
-
+const helpImage = '/images/events/city-club-private-party.webp'
 const socialUrl = 'https://xcivsocial.com/'
 
 const fallbackSociety = {
@@ -80,24 +75,10 @@ const fallbackHelp = {
   lede: 'Admission, rooms, and circuit access through XCIV Social.',
   cards: [
     {
-      title: 'Theme parties',
-      body: 'Host with rooms that already match.',
+      title: 'XCIV Social',
+      body: 'Theme parties, road trips, and vendor rooms — already matched.',
       url: socialUrl,
-      image: helpImages.parties,
-      cta: 'Open XCIV Social',
-    },
-    {
-      title: 'Road trips',
-      body: 'City to city. Coach, not chaos.',
-      url: socialUrl,
-      image: helpImages.trips,
-      cta: 'Open XCIV Social',
-    },
-    {
-      title: 'Exhibit & vendor',
-      body: 'Sell to interest you already know.',
-      url: socialUrl,
-      image: helpImages.vendor,
+      image: helpImage,
       cta: 'Open XCIV Social',
     },
   ],
@@ -106,18 +87,7 @@ const fallbackHelp = {
 function withHelpImages(
   cards: Array<{ title: string; meta?: string; body?: string; url?: string; image?: string; cta?: string }>,
 ) {
-  return cards.map((card, i) => {
-    const byOrder = [helpImages.parties, helpImages.trips, helpImages.vendor][i]
-    const title = (card.title || '').toLowerCase()
-    const byTitle = title.includes('party') || title.includes('theme')
-      ? helpImages.parties
-      : title.includes('road') || title.includes('trip')
-        ? helpImages.trips
-        : title.includes('vendor') || title.includes('exhibit')
-          ? helpImages.vendor
-          : byOrder
-    return { ...card, image: byTitle || card.image }
-  })
+  return cards.map((card) => ({ ...card, image: card.image || helpImage }))
 }
 
 const fallbackAudience = {

@@ -91,24 +91,10 @@ function snf_get_home_help_cards() {
 
 	$cards = array(
 		array(
-			'title' => __( 'Theme parties', 'super-ninety-four' ),
-			'body'  => __( 'Host with rooms that already match.', 'super-ninety-four' ),
+			'title' => __( 'XCIV Social', 'super-ninety-four' ),
+			'body'  => __( 'Theme parties, road trips, and vendor rooms — already matched.', 'super-ninety-four' ),
 			'url'   => $social_url,
 			'image' => $img_base . 'city-club-private-party.webp',
-			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
-		),
-		array(
-			'title' => __( 'Road trips', 'super-ninety-four' ),
-			'body'  => __( 'City to city. Coach, not chaos.', 'super-ninety-four' ),
-			'url'   => $social_url,
-			'image' => $img_base . 'eight-hundred-journeys-event.webp',
-			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
-		),
-		array(
-			'title' => __( 'Exhibit & vendor', 'super-ninety-four' ),
-			'body'  => __( 'Sell to interest you already know.', 'super-ninety-four' ),
-			'url'   => $social_url,
-			'image' => $img_base . 'township-adventures-event.webp',
 			'cta'   => __( 'Open XCIV Social', 'super-ninety-four' ),
 		),
 	);

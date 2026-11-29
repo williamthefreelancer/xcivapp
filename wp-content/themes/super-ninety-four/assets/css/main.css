@@ -1433,14 +1433,8 @@ body.snf-nav-open {
 .snf-home-overlay-grid {
 	display: grid;
 	gap: 1rem;
-	width: min(100%, var(--snf-content-w));
+	width: min(100%, 28rem);
 	margin-inline: auto;
-}
-
-@media (min-width: 48rem) {
-	.snf-home-overlay-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
 }
 
 .snf-home-overlay-card {
