@@ -2,8 +2,8 @@
 
 | Missing | Path / detail | Impact | Status |
 |---------|---------------|--------|--------|
-| `SNF_MAPBOX_TOKEN` / `snf_mapbox_token` unset on DreamHost | `GET /wp-json/snf/v1/expo/bootstrap` → empty `mapboxToken`; routes `geometrySource=seed` | Expo lead-rider map inactive on live; Directions polylines not warmed | mitigated |
-| Deploy did not push Mapbox secret | `.github/workflows/deploy.yml` | Theme/Nuxt shipped without token option or Nuxt env | mitigated — `SNF_MAPBOX_TOKEN` secret + Mapbox sync workflow |
+| `SNF_MAPBOX_TOKEN` / `snf_mapbox_token` unset on DreamHost | `GET /wp-json/snf/v1/expo/bootstrap` → empty `mapboxToken`; routes `geometrySource=seed` | Expo lead-rider map inactive on live; Directions polylines not warmed | fixed |
+| Deploy did not push Mapbox secret | `.github/workflows/deploy.yml` | Theme/Nuxt shipped without token option or Nuxt env | fixed — `SNF_MAPBOX_TOKEN` secret + Mapbox sync workflow |
 
 ## Notes
 
