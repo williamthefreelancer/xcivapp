@@ -2,6 +2,7 @@
 
 | File | Area | Status |
 |------|------|--------|
+| [2026-12-01-supabase-paused-probe.md](./2026-12-01-supabase-paused-probe.md) | Supabase payments project paused | fixed |
 | [2026-12-01-mapbox-production-token.md](./2026-12-01-mapbox-production-token.md) | Production Mapbox token / Expo map | fixed |
 | [2026-11-28-home-only-pages.md](./2026-11-28-home-only-pages.md) | Home-only pages (delete all others) | open |
 | [2026-11-28-woocommerce-theme-support-removed.md](./2026-11-28-woocommerce-theme-support-removed.md) | Woo theme support + catalog SERP | mitigated |

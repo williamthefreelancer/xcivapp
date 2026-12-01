@@ -68,11 +68,16 @@ jobs:
              cd '${remote_wp}'
              command -v wp >/dev/null 2>&1 || { echo 'wp-cli not found'; exit 1; }
              TOKEN=\"\$(printf '%s' '${token_b64}' | base64 -d)\"
-             wp option update snf_mapbox_token \"\${TOKEN}\" --autoload=no
+             CURRENT=\"\$(wp option get snf_mapbox_token 2>/dev/null || true)\"
+             if [ \"\${CURRENT}\" != \"\${TOKEN}\" ]; then
+               wp option update snf_mapbox_token \"\${TOKEN}\" --autoload=no
+             else
+               echo 'snf_mapbox_token already current'
+             fi
              if [ -f wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php ]; then
                wp eval-file wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php
              fi
-             wp eval 'if (function_exists(\"snf_stripe_refresh_api_health\")) { snf_stripe_refresh_api_health(false); echo \"health:refreshed\\n\"; }'
+             wp eval 'if (function_exists(\"snf_stripe_refresh_api_health\")) { snf_stripe_refresh_api_health(true); echo \"health:refreshed\\n\"; }'
              if command -v pm2 >/dev/null 2>&1 && [ -d '${remote_nuxt}' ]; then
                cd '${remote_nuxt}'
                export HOST=127.0.0.1 PORT=3000 NITRO_HOST=127.0.0.1 NITRO_PORT=3000
