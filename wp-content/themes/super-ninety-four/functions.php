@@ -980,6 +980,16 @@ function snf_product_switcher_items() {
 			'external' => true,
 		),
 		array(
+			'id'       => 'clubcircuit',
+			'label'    => __( 'Club Circuit', 'super-ninety-four' ),
+			'short'    => __( 'Clubs', 'super-ninety-four' ),
+			'glyph'    => 'CC',
+			'blurb'    => __( 'Reciprocal clubs & membership', 'super-ninety-four' ),
+			'url'      => 'https://www.thesuperninetyfoureventscompany.com/',
+			'current'  => false,
+			'external' => true,
+		),
+		array(
 			'id'       => 'litterpickup',
 			'label'    => __( 'Litter Pickup Service', 'super-ninety-four' ),
 			'short'    => __( 'Litter', 'super-ninety-four' ),
