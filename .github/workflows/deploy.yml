@@ -17,6 +17,7 @@
 #   DREAMHOST_SSH_KEY     Private key (public key in ~/.ssh/authorized_keys)
 #   DREAMHOST_THEME_PATH  /home/superxcivapp/superninetyfour.com/wp-content/themes/super-ninety-four
 #   DREAMHOST_NUXT_PATH   optional Nuxt app dir on the VPS
+#   SNF_MAPBOX_TOKEN      optional Mapbox public pk. token (Expo lead-rider)
 
 name: Deploy
 
@@ -71,6 +72,7 @@ jobs:
           GQL_HOST: https://superninetyfour.com/graphql
           NUXT_IMAGE_DOMAINS: superninetyfour.com
           APP_HOST: https://superninetyfour.com
+          NUXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
         run: |
           set -euo pipefail
           npm ci
@@ -188,9 +190,14 @@ jobs:
           DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
           DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
           DREAMHOST_NUXT_PATH: ${{ secrets.DREAMHOST_NUXT_PATH }}
+          SNF_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
         run: |
           remote_nuxt="${DREAMHOST_NUXT_PATH:-/home/superxcivapp/nuxt-superninetyfour}"
           remote_nuxt="${remote_nuxt%/}"
+          mapbox_export=""
+          if [ -n "${SNF_MAPBOX_TOKEN:-}" ]; then
+            mapbox_export="export NUXT_PUBLIC_MAPBOX_TOKEN=$(printf %q "${SNF_MAPBOX_TOKEN}");"
+          fi
           set +e
           timeout --foreground -k 10 60 ssh \
             -i "${HOME}/.ssh/dreamhost_deploy" \
@@ -203,6 +210,7 @@ jobs:
              export HOST=127.0.0.1 PORT=3000 NITRO_HOST=127.0.0.1 NITRO_PORT=3000; \
              export NUXT_PUBLIC_WP_URL=https://superninetyfour.com NUXT_WP_URL=https://superninetyfour.com; \
              export GQL_HOST=https://superninetyfour.com/graphql NUXT_IMAGE_DOMAINS=superninetyfour.com APP_HOST=https://superninetyfour.com; \
+             ${mapbox_export} \
              if command -v pm2 >/dev/null 2>&1; then \
                pm2 describe snf-nuxt >/dev/null 2>&1 \
                  && pm2 restart snf-nuxt --update-env \
@@ -224,9 +232,15 @@ jobs:
           DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
           DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
           DREAMHOST_THEME_PATH: ${{ secrets.DREAMHOST_THEME_PATH }}
+          SNF_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
         run: |
           remote_theme="${DREAMHOST_THEME_PATH%/}"
           remote_wp="${remote_theme%/wp-content/themes/super-ninety-four}"
+          mapbox_cmd=""
+          if [ -n "${SNF_MAPBOX_TOKEN:-}" ]; then
+            token_b64="$(printf '%s' "${SNF_MAPBOX_TOKEN}" | base64 -w0)"
+            mapbox_cmd="TOKEN=\$(printf '%s' '${token_b64}' | base64 -d); wp option update snf_mapbox_token \"\${TOKEN}\" --autoload=no; if [ -f wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php ]; then wp eval-file wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php; fi;"
+          fi
 
           # Rsync already shipped theme + plugin. This step is best-effort only.
           # -k 10 = SIGKILL if SIGTERM does not stop SSH within 10s.
@@ -245,6 +259,7 @@ jobs:
              wp plugin activate snf-payments --quiet; \
              wp theme activate super-ninety-four --quiet; \
              wp rewrite flush --quiet; \
+             ${mapbox_cmd} \
              wp eval-file wp-content/themes/super-ninety-four/bin/snf-production-bootstrap.php; \
              echo 'wp-cli: activate/bootstrap finished'; \
              exit 0"

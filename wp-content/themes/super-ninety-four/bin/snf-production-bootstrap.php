@@ -45,4 +45,20 @@ if ( is_readable( $snf_youtube_sync ) ) {
 	echo 'youtube_sync:' . (int) $snf_sync_result['added'] . " added\n";
 }
 
+// Warm Mapbox Directions polylines when a token is available.
+if ( function_exists( 'snf_mapbox_mirror_token_option' ) ) {
+	snf_mapbox_mirror_token_option();
+}
+if ( function_exists( 'snf_sync_lead_rider_route_geometries' ) ) {
+	$token = function_exists( 'snf_get_mapbox_token' ) ? (string) snf_get_mapbox_token() : '';
+	if ( '' !== $token ) {
+		$result = snf_sync_lead_rider_route_geometries();
+		$ok     = ! empty( $result['ok'] ) ? 'ok' : 'partial';
+		$n      = isset( $result['synced'] ) ? (int) $result['synced'] : 0;
+		echo "mapbox_routes:{$ok}:{$n}\n";
+	} else {
+		echo "mapbox_routes:skip_no_token\n";
+	}
+}
+
 echo "bootstrap:done\n";

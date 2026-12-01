@@ -130,7 +130,9 @@ define( 'SNF_SUPABASE_ANON_KEY', 'eyJ…' ); // or sb_publishable_…
 define( 'SNF_SUPABASE_SERVICE_ROLE_KEY', 'eyJ…' ); // server-only; subscription lookups
 
 // Expo lead rider map (pk token; also mirrored to snf_mapbox_token option)
-// DreamHost production: set the same constant in that environment's wp-config.php
+// DreamHost production: prefer GitHub secret SNF_MAPBOX_TOKEN (Mapbox sync / Deploy
+// writes snf_mapbox_token via WP-CLI). Optional: define the same constant in that
+// environment's wp-config.php to override the option.
 define( 'SNF_MAPBOX_TOKEN', 'pk.…' );
 // Optional: refresh driving polylines after deploy
 // wp eval-file wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php
