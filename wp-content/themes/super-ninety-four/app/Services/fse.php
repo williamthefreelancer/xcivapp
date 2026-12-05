@@ -51,10 +51,6 @@ function snf_fse_view_map() {
 		'select-events'         => 'page-templates/select-events.php',
 		'under-consideration'   => 'page-templates/under-consideration.php',
 		'videos-audio'          => 'page-templates/videos-audio.php',
-		'woocommerce-account'   => 'page-templates/woocommerce-account.php',
-		'woocommerce-cart'      => 'page-templates/woocommerce-cart.php',
-		'woocommerce-checkout'  => 'page-templates/woocommerce-checkout.php',
-		'single-product'        => 'woocommerce/single-product.php',
 	);
 }
 
@@ -84,9 +80,6 @@ function snf_fse_classic_page_template_map() {
 		'page-templates/select-events.php'         => 'select-events',
 		'page-templates/under-consideration.php'   => 'under-consideration',
 		'page-templates/videos-audio.php'          => 'videos-audio',
-		'page-templates/woocommerce-account.php'   => 'woocommerce-account',
-		'page-templates/woocommerce-cart.php'      => 'woocommerce-cart',
-		'page-templates/woocommerce-checkout.php'  => 'woocommerce-checkout',
 	);
 }
 

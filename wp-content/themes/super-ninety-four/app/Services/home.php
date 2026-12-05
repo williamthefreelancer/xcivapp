@@ -70,14 +70,38 @@ function snf_get_home_hero() {
 }
 
 /**
- * Home page SVG icon (reuses reciprocal icon paths).
+ * Home page SVG icon from theme UI icon files.
  *
  * @param string $name Icon key.
  * @return string
  */
 function snf_home_icon_svg( $name ) {
-	$svg = snf_reciprocal_icon_svg( $name );
-	return str_replace( 'snf-reciprocal__icon', 'snf-home-icon', $svg );
+	$map = array(
+		'map-pin'   => 'map-pin.svg',
+		'calendar'  => 'calendar.svg',
+		'users'     => 'users.svg',
+		'briefcase' => 'briefcase.svg',
+	);
+	$key  = sanitize_key( (string) $name );
+	$file = isset( $map[ $key ] ) ? $map[ $key ] : 'map-pin.svg';
+	$path = get_template_directory() . '/assets/icons/ui/' . $file;
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+
+	$svg = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$svg = preg_replace( '/<\?xml[^>]*\?>/', '', $svg );
+	if ( preg_match( '/<svg\b([^>]*)>/i', $svg, $m ) ) {
+		$attrs = $m[1];
+		if ( false === stripos( $attrs, 'class=' ) ) {
+			$attrs .= ' class="snf-home-icon"';
+		} else {
+			$attrs = preg_replace( '/class="([^"]*)"/i', 'class="$1 snf-home-icon"', $attrs, 1 );
+		}
+		$svg = preg_replace( '/<svg\b[^>]*>/i', '<svg' . $attrs . '>', $svg, 1 );
+	}
+
+	return $svg;
 }
 
 /**

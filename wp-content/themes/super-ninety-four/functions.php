@@ -86,32 +86,6 @@ function snf_setup() {
 }
 add_action( 'after_setup_theme', 'snf_setup' );
 
-function snf_register_event_cpt() {
-	$labels = array(
-		'name'          => __( 'Events', 'super-ninety-four' ),
-		'singular_name' => __( 'Event', 'super-ninety-four' ),
-		'add_new_item'  => __( 'Add New Event', 'super-ninety-four' ),
-		'edit_item'     => __( 'Edit Event', 'super-ninety-four' ),
-		'search_items'  => __( 'Search Events', 'super-ninety-four' ),
-		'not_found'     => __( 'No events found.', 'super-ninety-four' ),
-	);
-
-	register_post_type(
-		'event',
-		array(
-			'labels'       => $labels,
-			'public'       => true,
-			'has_archive'  => true,
-			'rewrite'      => array( 'slug' => 'events' ),
-			'menu_icon'    => 'dashicons-calendar-alt',
-			'show_in_menu' => false,
-			'show_in_rest' => true,
-			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-		)
-	);
-}
-add_action( 'init', 'snf_register_event_cpt' );
-
 /**
  * Page definitions used across templates and menus.
  */
@@ -742,17 +716,12 @@ function snf_get_workshop_landing_slugs() {
 }
 
 /**
- * Lifestyle Concierge workshop landing URL (Woo product page only).
+ * Former workshop landing URL — now XCIV Social admission.
  *
  * @return string
  */
 function snf_get_workshop_landing_url() {
-	$workshop = get_page_by_path( snf_get_workshop_product_slug(), OBJECT, 'product' );
-	if ( $workshop instanceof WP_Post && 'publish' === $workshop->post_status ) {
-		return get_permalink( $workshop );
-	}
-
-	return home_url( '/product/' . snf_get_workshop_product_slug() . '/' );
+	return snf_get_apply_landing_url();
 }
 
 /**
@@ -765,13 +734,39 @@ function snf_get_city_club_private_party_url() {
 }
 
 /**
- * Public Apply CTA URL — Lifestyle Concierge Club Workshop landing.
+ * Public Apply CTA URL — XCIV Social admission.
  *
  * @return string
  */
 function snf_get_apply_landing_url() {
-	return snf_get_workshop_landing_url();
+	return 'https://xcivsocial.com';
 }
+
+/**
+ * Former workshop product detector — always false on landing-only.
+ *
+ * @param int|null $post_id Unused.
+ * @return bool
+ */
+function snf_is_lifestyle_concierge_workshop( $post_id = null ) {
+	unset( $post_id );
+	return false;
+}
+
+/**
+ * Redirect /apply/ to XCIV Social admission.
+ */
+function snf_redirect_apply_page() {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+	if ( ! is_page( 'apply' ) ) {
+		return;
+	}
+	wp_safe_redirect( snf_get_apply_landing_url(), 302 );
+	exit;
+}
+add_action( 'template_redirect', 'snf_redirect_apply_page', 5 );
 
 /**
  * One-time cleanup of legacy workshop event/page posts (product is kept).
@@ -1271,385 +1266,9 @@ function snf_account_menu_items_from_location( $location ) {
  * @return array<int, array<string, mixed>>
  */
 function snf_account_menu_items_members_area() {
-	$items = array(
-		array(
-			'type'        => 'search',
-			'label'       => __( 'Find other reciprocal programs', 'super-ninety-four' ),
-			'url'         => snf_get_page_url( 'find-other-reciprocal-programs' ),
-			'placeholder' => __( 'Find other reciprocal programs', 'super-ninety-four' ),
-		),
-	);
-
-	if ( function_exists( 'snf_get_account_hub_nav' ) ) {
-		foreach ( snf_get_account_hub_nav() as $nav ) {
-			$slug  = isset( $nav['slug'] ) ? (string) $nav['slug'] : '';
-			$label = isset( $nav['label'] ) ? (string) $nav['label'] : '';
-			$url   = isset( $nav['url'] ) ? (string) $nav['url'] : '';
-			if ( '' === $label || '' === $url || 'apply' === $slug || 'listings' === $slug ) {
-				continue;
-			}
-
-			$entry = array(
-				'type'  => 'link',
-				'label' => $label,
-				'url'   => $url,
-			);
-
-			if ( 'messages' === $slug ) {
-				$entry['icon'] = 'messages';
-			}
-
-			$items[] = $entry;
-		}
-
-		return $items;
-	}
-
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Dashboard', 'super-ninety-four' ),
-		'url'   => snf_get_dashboard_url(),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Messages', 'super-ninety-four' ),
-		'url'   => snf_get_bp_messages_url(),
-		'icon'  => 'messages',
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Orders', 'super-ninety-four' ),
-		'url'   => snf_get_woo_account_url( 'orders' ),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Tickets', 'super-ninety-four' ),
-		'url'   => snf_get_woo_account_url( 'tickets' ),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Membership', 'super-ninety-four' ),
-		'url'   => snf_get_woo_account_url( 'membership' ),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Billing', 'super-ninety-four' ),
-		'url'   => snf_get_woo_account_url( 'edit-address' ),
-	);
-	$items[] = array(
-		'type'  => 'link',
-		'label' => __( 'Profile', 'super-ninety-four' ),
-		'url'   => snf_get_bp_profile_url(),
-	);
-
-	return $items;
+	// Landing-only site: no member hub / Woo account endpoints.
+	return array();
 }
-
-/**
- * Whether a product uses a stepped checkout landing (contact steps + custom template).
- *
- * @param int|null $post_id Product / event post ID.
- * @return bool
- */
-function snf_is_gathering_landing_product( $post_id = null ) {
-	$post = get_post( $post_id ? $post_id : get_the_ID() );
-	if ( ! $post ) {
-		return false;
-	}
-
-	$post_id  = (int) $post->ID;
-	$template = (string) get_post_meta( $post_id, 'snf_event_template', true );
-	if ( 'lifestyle-concierge-workshop' === $template ) {
-		return true;
-	}
-
-	return in_array( $post->post_name, snf_get_workshop_landing_slugs(), true );
-}
-
-/**
- * Stepped-checkout landing template map for a product.
- *
- * @param int|null $post_id Product ID.
- * @return array{dir:string,part:string}
- */
-function snf_get_stepped_checkout_landing( $post_id = null ) {
-	return array(
-		'dir'  => 'workshop',
-		'part' => 'lifestyle-concierge',
-	);
-}
-
-/**
- * @deprecated 2.36.0 Use snf_get_stepped_checkout_landing().
- *
- * @param int|null $post_id Product ID.
- * @return string
- */
-function snf_get_workshop_template_part( $post_id = null ) {
-	$landing = snf_get_stepped_checkout_landing( $post_id );
-	return $landing['part'];
-}
-
-/**
- * Whether an event uses the Lifestyle Concierge Club Workshop landing.
- *
- * @param int|null $post_id Event post ID.
- * @return bool
- */
-function snf_is_lifestyle_concierge_workshop( $post_id = null ) {
-	$post = get_post( $post_id ? $post_id : get_the_ID() );
-	if ( ! $post ) {
-		return false;
-	}
-
-	$post_id = (int) $post->ID;
-	if ( 'lifestyle-concierge-workshop' === get_post_meta( $post_id, 'snf_event_template', true ) ) {
-		return true;
-	}
-
-	return snf_get_workshop_product_slug() === $post->post_name;
-}
-
-/**
- * Redirect /apply/ to the public Apply landing (Lifestyle Concierge Workshop).
- */
-function snf_redirect_apply_to_city_club_party() {
-	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-		return;
-	}
-	if ( ! is_page( 'apply' ) ) {
-		return;
-	}
-
-	$target = snf_get_apply_landing_url();
-	if ( ! $target ) {
-		return;
-	}
-
-	wp_safe_redirect( $target, 302 );
-	exit;
-}
-add_action( 'template_redirect', 'snf_redirect_apply_to_city_club_party', 5 );
-
-/**
- * Redirect retired City Club Private Party product/event URLs to Apply.
- */
-function snf_redirect_retired_city_club_private_party() {
-	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-		return;
-	}
-
-	$request_path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
-	if ( ! $request_path ) {
-		return;
-	}
-
-	$slug = snf_get_city_club_private_party_slug();
-	$patterns = array(
-		'#/(?:product|event|events)/' . preg_quote( $slug, '#' ) . '/?$#',
-		'#/' . preg_quote( $slug, '#' ) . '/?$#',
-	);
-
-	foreach ( $patterns as $pattern ) {
-		if ( preg_match( $pattern, $request_path ) ) {
-			wp_safe_redirect( snf_get_apply_landing_url(), 301 );
-			exit;
-		}
-	}
-}
-add_action( 'template_redirect', 'snf_redirect_retired_city_club_private_party', 4 );
-
-/**
- * Read workshop / gathering contact + step-2 custom fields from the add-to-cart request.
- *
- * @return array{name:string,email:string,phone:string,loom:string,checkout_details:string}
- */
-function snf_workshop_request_contact_fields() {
-	$name  = isset( $_REQUEST['snf_cart_name'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['snf_cart_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$email = isset( $_REQUEST['snf_cart_email'] ) ? sanitize_email( wp_unslash( $_REQUEST['snf_cart_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$phone = isset( $_REQUEST['snf_cart_phone'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['snf_cart_phone'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-	// Fall back to visible form fields if hidden cart mirrors were empty.
-	if ( '' === $name && isset( $_REQUEST['snf_workshop_name'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$name = sanitize_text_field( wp_unslash( $_REQUEST['snf_workshop_name'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	}
-	if ( '' === $email && isset( $_REQUEST['snf_workshop_email'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$email = sanitize_email( wp_unslash( $_REQUEST['snf_workshop_email'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	}
-	if ( '' === $phone && isset( $_REQUEST['snf_workshop_phone'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$phone = sanitize_text_field( wp_unslash( $_REQUEST['snf_workshop_phone'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	}
-
-	$loom = isset( $_REQUEST['snf_workshop_loom'] ) ? esc_url_raw( wp_unslash( $_REQUEST['snf_workshop_loom'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$details = isset( $_REQUEST['snf_workshop_checkout_details'] ) ? sanitize_textarea_field( wp_unslash( $_REQUEST['snf_workshop_checkout_details'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-	return array(
-		'name'             => $name,
-		'email'            => $email,
-		'phone'            => $phone,
-		'loom'             => $loom,
-		'checkout_details' => $details,
-	);
-}
-
-/**
- * Block workshop add-to-cart when contact fields are incomplete.
- *
- * @param bool $passed     Whether validation passed.
- * @param int  $product_id Product ID.
- * @return bool
- */
-function snf_workshop_validate_add_to_cart( $passed, $product_id ) {
-	if ( ! $passed || ! snf_is_gathering_landing_product( $product_id ) ) {
-		return $passed;
-	}
-
-	$contact = snf_workshop_request_contact_fields();
-	if ( '' === $contact['name'] || ! is_email( $contact['email'] ) || '' === $contact['phone'] ) {
-		wc_add_notice( __( 'Please enter your full name, email, and phone before adding this ticket to your cart.', 'super-ninety-four' ), 'error' );
-		return false;
-	}
-
-	return $passed;
-}
-add_filter( 'woocommerce_add_to_cart_validation', 'snf_workshop_validate_add_to_cart', 10, 2 );
-
-/**
- * Persist workshop contact fields onto cart line items.
- *
- * @param array $cart_item_data Existing cart item data.
- * @param int   $product_id    Product ID.
- * @return array
- */
-function snf_workshop_add_cart_item_data( $cart_item_data, $product_id ) {
-	if ( ! snf_is_gathering_landing_product( $product_id ) ) {
-		return $cart_item_data;
-	}
-
-	$contact = snf_workshop_request_contact_fields();
-	foreach ( $contact as $key => $value ) {
-		if ( '' !== $value ) {
-			$cart_item_data[ 'snf_workshop_' . $key ] = $value;
-		}
-	}
-
-	if ( ! empty( $cart_item_data['snf_workshop_email'] ) || ! empty( $cart_item_data['snf_workshop_name'] ) ) {
-		$cart_item_data['unique_key'] = md5( microtime() . wp_rand() );
-	}
-
-	return $cart_item_data;
-}
-add_filter( 'woocommerce_add_cart_item_data', 'snf_workshop_add_cart_item_data', 10, 2 );
-
-/**
- * Prefill WooCommerce customer billing from workshop contact details.
- *
- * @param string $cart_item_key Cart item key.
- * @param int    $product_id    Product ID.
- * @param int    $quantity      Quantity.
- * @param int    $variation_id  Variation ID.
- * @param array  $variation     Variation data.
- * @param array  $cart_item_data Cart item data.
- */
-function snf_workshop_prefill_customer_from_cart( $cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data ) {
-	if ( ! snf_is_gathering_landing_product( $product_id ) || ! function_exists( 'WC' ) || ! WC()->customer ) {
-		return;
-	}
-
-	$name  = isset( $cart_item_data['snf_workshop_name'] ) ? (string) $cart_item_data['snf_workshop_name'] : '';
-	$email = isset( $cart_item_data['snf_workshop_email'] ) ? (string) $cart_item_data['snf_workshop_email'] : '';
-	$phone = isset( $cart_item_data['snf_workshop_phone'] ) ? (string) $cart_item_data['snf_workshop_phone'] : '';
-
-	if ( $email ) {
-		WC()->customer->set_billing_email( $email );
-	}
-	if ( $phone ) {
-		WC()->customer->set_billing_phone( $phone );
-	}
-	if ( $name ) {
-		$parts = preg_split( '/\s+/', trim( $name ), 2 );
-		WC()->customer->set_billing_first_name( $parts[0] ?? $name );
-		WC()->customer->set_billing_last_name( $parts[1] ?? '' );
-	}
-}
-add_action( 'woocommerce_add_to_cart', 'snf_workshop_prefill_customer_from_cart', 20, 6 );
-
-/**
- * Send workshop purchases to cart after add-to-cart.
- *
- * @param string $url Default redirect URL.
- * @return string
- */
-function snf_workshop_add_to_cart_redirect( $url ) {
-	$product_id = 0;
-	if ( isset( $_REQUEST['add-to-cart'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$product_id = absint( $_REQUEST['add-to-cart'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	} elseif ( isset( $_REQUEST['product_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$product_id = absint( $_REQUEST['product_id'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	}
-
-	if ( $product_id && snf_is_gathering_landing_product( $product_id ) && function_exists( 'wc_get_cart_url' ) ) {
-		return wc_get_cart_url();
-	}
-
-	return $url;
-}
-add_filter( 'woocommerce_add_to_cart_redirect', 'snf_workshop_add_to_cart_redirect' );
-
-/**
- * Show workshop contact meta in cart/checkout.
- *
- * @param array $item_data Display rows.
- * @param array $cart_item Cart item.
- * @return array
- */
-function snf_workshop_cart_item_data( $item_data, $cart_item ) {
-	$map = array(
-		'snf_workshop_name'             => __( 'Full name', 'super-ninety-four' ),
-		'snf_workshop_email'            => __( 'Your email', 'super-ninety-four' ),
-		'snf_workshop_phone'            => __( 'Your phone', 'super-ninety-four' ),
-		'snf_workshop_loom'             => __( 'Your loom video link', 'super-ninety-four' ),
-		'snf_workshop_checkout_details' => __( 'Keep checkout details', 'super-ninety-four' ),
-	);
-
-	foreach ( $map as $key => $label ) {
-		if ( empty( $cart_item[ $key ] ) ) {
-			continue;
-		}
-		$item_data[] = array(
-			'key'   => $label,
-			'value' => $cart_item[ $key ],
-		);
-	}
-
-	return $item_data;
-}
-add_filter( 'woocommerce_get_item_data', 'snf_workshop_cart_item_data', 10, 2 );
-
-/**
- * Copy workshop contact meta onto the order line item.
- *
- * @param WC_Order_Item_Product $item          Order item.
- * @param string                $cart_item_key Cart key.
- * @param array                 $values        Cart values.
- */
-function snf_workshop_checkout_create_order_line_item( $item, $cart_item_key, $values ) {
-	$map = array(
-		'snf_workshop_name'             => __( 'Full name', 'super-ninety-four' ),
-		'snf_workshop_email'            => __( 'Your email', 'super-ninety-four' ),
-		'snf_workshop_phone'            => __( 'Your phone', 'super-ninety-four' ),
-		'snf_workshop_loom'             => __( 'Your loom video link', 'super-ninety-four' ),
-		'snf_workshop_checkout_details' => __( 'Keep checkout details', 'super-ninety-four' ),
-	);
-
-	foreach ( $map as $key => $label ) {
-		if ( empty( $values[ $key ] ) ) {
-			continue;
-		}
-		$item->add_meta_data( $label, $values[ $key ], true );
-	}
-}
-add_action( 'woocommerce_checkout_create_order_line_item', 'snf_workshop_checkout_create_order_line_item', 10, 3 );
 
 /**
  * Loose text match for home/archive search (empty query matches everything).

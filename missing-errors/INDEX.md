@@ -2,10 +2,11 @@
 
 | File | Area | Status |
 |------|------|--------|
+| [2026-12-05-landing-only-commerce-removed.md](./2026-12-05-landing-only-commerce-removed.md) | Landing-only: Woo / SNF Payments / Nuxt removed | open |
 | [2026-12-01-supabase-paused-probe.md](./2026-12-01-supabase-paused-probe.md) | Supabase payments project paused | fixed |
 | [2026-12-01-mapbox-production-token.md](./2026-12-01-mapbox-production-token.md) | Production Mapbox token / Expo map | fixed |
-| [2026-11-28-home-only-pages.md](./2026-11-28-home-only-pages.md) | Home-only pages (delete all others) | open |
-| [2026-11-28-woocommerce-theme-support-removed.md](./2026-11-28-woocommerce-theme-support-removed.md) | Woo theme support + catalog SERP | mitigated |
+| [2026-11-28-home-only-pages.md](./2026-11-28-home-only-pages.md) | Home-only pages (delete all others) | mitigated |
+| [2026-11-28-woocommerce-theme-support-removed.md](./2026-11-28-woocommerce-theme-support-removed.md) | Woo theme support + catalog SERP | fixed |
 | [2026-11-28-retired-city-club-services.md](./2026-11-28-retired-city-club-services.md) | City Club party + services retire | open |
 | [2026-11-28-tribe-home-help-nav.md](./2026-11-28-tribe-home-help-nav.md) | Tribe homepage / Help nav | open |
 | [2026-11-22-theme-critical-risks.md](./2026-11-22-theme-critical-risks.md) | Theme | mitigated |

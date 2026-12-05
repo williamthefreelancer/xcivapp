@@ -1,12 +1,7 @@
-# Deploy Super Ninety Four theme + payments plugin + Nuxt front to DreamHost
-# (superninetyfour.com).
+# Deploy Super Ninety Four theme to DreamHost (superninetyfour.com).
+# Single landing-page site — theme only (no WooCommerce / snf-payments / Nuxt).
 # Theme source:  wp-content/themes/super-ninety-four/
-# Plugin source: wp-content/plugins/snf-payments/
-# Nuxt source:   frontend/ → Nitro .output/
 # Theme dest:    secrets.DREAMHOST_THEME_PATH
-# Plugin dest:   derived as .../wp-content/plugins/snf-payments
-# Nuxt dest:     secrets.DREAMHOST_NUXT_PATH (optional) or
-#                /home/superxcivapp/nuxt-superninetyfour
 #
 # Trailing slash on local paths syncs *contents* into remote folders
 # (avoids nested directory duplication).
@@ -16,8 +11,6 @@
 #   DREAMHOST_USERNAME    superxcivapp
 #   DREAMHOST_SSH_KEY     Private key (public key in ~/.ssh/authorized_keys)
 #   DREAMHOST_THEME_PATH  /home/superxcivapp/superninetyfour.com/wp-content/themes/super-ninety-four
-#   DREAMHOST_NUXT_PATH   optional Nuxt app dir on the VPS
-#   SNF_MAPBOX_TOKEN      optional Mapbox public pk. token (Expo lead-rider)
 
 name: Deploy
 
@@ -26,8 +19,6 @@ on:
     branches: [main]
     paths:
       - "wp-content/themes/super-ninety-four/**"
-      - "wp-content/plugins/snf-payments/**"
-      - "frontend/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -43,9 +34,7 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: |
-            wp-content/themes/super-ninety-four/package-lock.json
-            frontend/package-lock.json
+          cache-dependency-path: wp-content/themes/super-ninety-four/package-lock.json
 
       - name: Setup PHP / Composer
         uses: shivammathur/setup-php@v2
@@ -63,22 +52,6 @@ jobs:
           test -f dist/main.css
           test -f dist/main.js
           test -f vendor/autoload.php
-
-      - name: Build Nuxt headless front
-        working-directory: frontend
-        env:
-          NUXT_PUBLIC_WP_URL: https://superninetyfour.com
-          NUXT_WP_URL: https://superninetyfour.com
-          GQL_HOST: https://superninetyfour.com/graphql
-          NUXT_IMAGE_DOMAINS: superninetyfour.com
-          APP_HOST: https://superninetyfour.com
-          NUXT_PUBLIC_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
-        run: |
-          set -euo pipefail
-          npm ci
-          npm run graphql:codegen || echo "::warning::graphql:codegen skipped (endpoint unreachable or schema unavailable)"
-          npm run build
-          test -f .output/server/index.mjs
 
       - name: Validate secrets
         env:
@@ -140,110 +113,17 @@ jobs:
             "./wp-content/themes/super-ninety-four/" \
             "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}:${remote_theme}/"
 
-      - name: Sync snf-payments plugin to DreamHost
-        env:
-          DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
-          DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
-          DREAMHOST_THEME_PATH: ${{ secrets.DREAMHOST_THEME_PATH }}
-        run: |
-          set -euo pipefail
-          remote_theme="${DREAMHOST_THEME_PATH%/}"
-          remote_plugin="${remote_theme%/themes/super-ninety-four}/plugins/snf-payments"
-          echo "Local:  wp-content/plugins/snf-payments/"
-          echo "Remote: ${DREAMHOST_USERNAME}@${DREAMHOST_HOST}:${remote_plugin}/"
-
-          ssh -i "${HOME}/.ssh/dreamhost_deploy" -o IdentitiesOnly=yes -o BatchMode=yes \
-            "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}" \
-            "mkdir -p '${remote_plugin}'"
-
-          rsync -avz --delete \
-            -e "ssh -i ${HOME}/.ssh/dreamhost_deploy -o IdentitiesOnly=yes -o BatchMode=yes" \
-            --exclude '.git/' \
-            "./wp-content/plugins/snf-payments/" \
-            "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}:${remote_plugin}/"
-
-      - name: Sync Nuxt front to DreamHost
-        env:
-          DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
-          DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
-          DREAMHOST_NUXT_PATH: ${{ secrets.DREAMHOST_NUXT_PATH }}
-        run: |
-          set -euo pipefail
-          remote_nuxt="${DREAMHOST_NUXT_PATH:-/home/superxcivapp/nuxt-superninetyfour}"
-          remote_nuxt="${remote_nuxt%/}"
-          echo "Local:  frontend/.output/"
-          echo "Remote: ${DREAMHOST_USERNAME}@${DREAMHOST_HOST}:${remote_nuxt}/"
-
-          ssh -i "${HOME}/.ssh/dreamhost_deploy" -o IdentitiesOnly=yes -o BatchMode=yes \
-            "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}" \
-            "mkdir -p '${remote_nuxt}'"
-
-          rsync -avz --delete \
-            -e "ssh -i ${HOME}/.ssh/dreamhost_deploy -o IdentitiesOnly=yes -o BatchMode=yes" \
-            "./frontend/.output/" \
-            "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}:${remote_nuxt}/"
-
-      - name: Restart Nuxt on DreamHost (best-effort)
-        timeout-minutes: 2
-        continue-on-error: true
-        env:
-          DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
-          DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
-          DREAMHOST_NUXT_PATH: ${{ secrets.DREAMHOST_NUXT_PATH }}
-          SNF_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
-        run: |
-          remote_nuxt="${DREAMHOST_NUXT_PATH:-/home/superxcivapp/nuxt-superninetyfour}"
-          remote_nuxt="${remote_nuxt%/}"
-          mapbox_export=""
-          if [ -n "${SNF_MAPBOX_TOKEN:-}" ]; then
-            mapbox_export="export NUXT_PUBLIC_MAPBOX_TOKEN=$(printf %q "${SNF_MAPBOX_TOKEN}");"
-          fi
-          set +e
-          timeout --foreground -k 10 60 ssh \
-            -i "${HOME}/.ssh/dreamhost_deploy" \
-            -o IdentitiesOnly=yes \
-            -o BatchMode=yes \
-            -o ConnectTimeout=15 \
-            -o ConnectionAttempts=1 \
-            "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}" \
-            "set +e; cd '${remote_nuxt}' || exit 0; \
-             export HOST=127.0.0.1 PORT=3000 NITRO_HOST=127.0.0.1 NITRO_PORT=3000; \
-             export NUXT_PUBLIC_WP_URL=https://superninetyfour.com NUXT_WP_URL=https://superninetyfour.com; \
-             export GQL_HOST=https://superninetyfour.com/graphql NUXT_IMAGE_DOMAINS=superninetyfour.com APP_HOST=https://superninetyfour.com; \
-             ${mapbox_export} \
-             if command -v pm2 >/dev/null 2>&1; then \
-               pm2 describe snf-nuxt >/dev/null 2>&1 \
-                 && pm2 restart snf-nuxt --update-env \
-                 || pm2 start server/index.mjs --name snf-nuxt --cwd '${remote_nuxt}'; \
-               pm2 save; \
-               echo 'pm2: snf-nuxt restarted'; \
-             else \
-               echo 'pm2 not found — Nuxt .output synced; start Node manually or install pm2'; \
-             fi; \
-             exit 0"
-          echo "Nuxt restart step finished (rc=$?)."
-          exit 0
-
-      - name: Activate snf-payments on DreamHost
-        # Hard ceiling: plain `timeout ssh` can still hang if SSH ignores SIGTERM.
+      - name: Activate theme + home-only bootstrap on DreamHost
         timeout-minutes: 2
         continue-on-error: true
         env:
           DREAMHOST_HOST: ${{ secrets.DREAMHOST_HOST }}
           DREAMHOST_USERNAME: ${{ secrets.DREAMHOST_USERNAME }}
           DREAMHOST_THEME_PATH: ${{ secrets.DREAMHOST_THEME_PATH }}
-          SNF_MAPBOX_TOKEN: ${{ secrets.SNF_MAPBOX_TOKEN }}
         run: |
           remote_theme="${DREAMHOST_THEME_PATH%/}"
           remote_wp="${remote_theme%/wp-content/themes/super-ninety-four}"
-          mapbox_cmd=""
-          if [ -n "${SNF_MAPBOX_TOKEN:-}" ]; then
-            token_b64="$(printf '%s' "${SNF_MAPBOX_TOKEN}" | base64 -w0)"
-            mapbox_cmd="TOKEN=\$(printf '%s' '${token_b64}' | base64 -d); wp option update snf_mapbox_token \"\${TOKEN}\" --autoload=no; if [ -f wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php ]; then wp eval-file wp-content/themes/super-ninety-four/bin/snf-sync-mapbox-routes.php; fi;"
-          fi
 
-          # Rsync already shipped theme + plugin. This step is best-effort only.
-          # -k 10 = SIGKILL if SIGTERM does not stop SSH within 10s.
           set +e
           timeout --foreground -k 10 60 ssh \
             -i "${HOME}/.ssh/dreamhost_deploy" \
@@ -256,12 +136,14 @@ jobs:
             "${DREAMHOST_USERNAME}@${DREAMHOST_HOST}" \
             "set +e; cd '${remote_wp}' || exit 0; \
              command -v wp >/dev/null 2>&1 || { echo 'wp-cli not found'; exit 0; }; \
-             wp plugin activate snf-payments --quiet; \
              wp theme activate super-ninety-four --quiet; \
+             wp plugin deactivate snf-payments woocommerce settings-for-woonuxt wp-graphql wp-graphql-headless-login --quiet 2>/dev/null; \
+             wp plugin delete snf-payments woocommerce settings-for-woonuxt wp-graphql wp-graphql-headless-login --quiet 2>/dev/null; \
              wp rewrite flush --quiet; \
-             ${mapbox_cmd} \
-             wp eval-file wp-content/themes/super-ninety-four/bin/snf-production-bootstrap.php; \
-             echo 'wp-cli: activate/bootstrap finished'; \
+             if [ -f wp-content/themes/super-ninety-four/bin/snf-home-only-pages.php ]; then \
+               wp eval-file wp-content/themes/super-ninety-four/bin/snf-home-only-pages.php; \
+             fi; \
+             echo 'wp-cli: landing-only activate finished'; \
              exit 0"
           ssh_rc=$?
           set -e
@@ -271,10 +153,9 @@ jobs:
               echo "WP-CLI activate completed."
               ;;
             124|137)
-              echo "::warning::WP-CLI activate timed out (rc=${ssh_rc}); theme/plugin rsync already completed."
+              echo "::warning::WP-CLI activate timed out (rc=${ssh_rc}); theme rsync already completed."
               ;;
             *)
-              echo "::warning::WP-CLI activate exited ${ssh_rc}; theme/plugin rsync already completed."
+              echo "::warning::WP-CLI activate exited ${ssh_rc}; theme rsync already completed."
               ;;
           esac
-          exit 0
